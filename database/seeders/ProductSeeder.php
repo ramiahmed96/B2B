@@ -255,9 +255,25 @@ class ProductSeeder extends Seeder
             'labels-and-shrink-sleeves' => 'labels-sleeves.jpg',
         ];
 
-        $suppliers = Supplier::all();
-        $verified = $suppliers->where('is_verified', true)->values();
-        $all = $suppliers->values();
+        // Suppliers are matched to their trade line, so a copper tray is listed by
+        // a metalwork house and not by a cosmetics lab. The keys are top-level
+        // category slugs; every child category inherits its parent's sector.
+        $sectorSuppliers = [
+            'fresh-produce' => ['nile-delta-farms', 'delta-food-processing'],
+            'processed-food' => ['delta-food-processing', 'nile-delta-farms'],
+            'textiles-and-garments' => ['alexandria-cotton-mills', 'anatolia-textiles'],
+            'building-materials' => ['sinai-stone-works'],
+            'chemicals-and-plastics' => ['cairo-chemical-solutions'],
+            'handicrafts-and-home' => ['el-mina-handicrafts'],
+            'machinery-and-parts' => ['gulf-machinery-trading', 'ningbo-trade-partners'],
+            'packaging-and-printing' => ['suez-packaging-industries'],
+            'leather-and-footwear' => ['giza-leather-group'],
+            'cosmetics-and-personal-care' => ['barcelona-cosmetic-lab'],
+        ];
+
+        $bySlug = Supplier::all()->keyBy('slug');
+        $fallback = $bySlug->values();
+        $sectorCursor = [];
         $index = 0;
 
         foreach ($catalogue as $categorySlug => $items) {
@@ -268,10 +284,19 @@ class ProductSeeder extends Seeder
             }
 
             foreach ($items as $position => [$name, $unit, $moq, $min, $max, $currency]) {
-                // Egyptian suppliers carry most of the catalogue; rotate the rest in.
-                $supplier = $index % 6 === 5 && $all->count() > 0
-                    ? $all[$index % $all->count()]
-                    : ($verified->isNotEmpty() ? $verified[$index % $verified->count()] : $all[$index % max($all->count(), 1)]);
+                $sector = $category->parent?->slug ?? $category->slug;
+                $candidates = collect($sectorSuppliers[$sector] ?? [])
+                    ->map(fn (string $slug) => $bySlug->get($slug))
+                    ->filter()
+                    ->values();
+
+                if ($candidates->isEmpty()) {
+                    $candidates = $fallback;
+                }
+
+                $cursor = $sectorCursor[$sector] ?? 0;
+                $sectorCursor[$sector] = $cursor + 1;
+                $supplier = $candidates[$cursor % max($candidates->count(), 1)];
 
                 Product::updateOrCreate(
                     ['slug' => Str::slug($name)],
