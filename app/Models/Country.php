@@ -51,8 +51,8 @@ class Country extends Model
 
     public function label(): string
     {
-        if (app()->getLocale() === 'ar' && filled($this->native_name)) {
-            return $this->native_name;
+        if (app()->getLocale() === 'ar') {
+            return filled($this->name_ar) ? $this->name_ar : $this->name;
         }
 
         return $this->name;

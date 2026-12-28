@@ -116,7 +116,7 @@ return [
     ],
     'card' => [
         'anywhere' => 'أي دولة',
-        'days' => ':days يومًا',
+        'days' => ':days يومًا', 'moq_value' => 'أقل كمية للطلب :qty :unit', 'lead_value' => 'مدة التوريد :days يومًا',
         'verified' => 'موثّق', 'request_quote' => 'اطلب عرض سعر', 'lead' => 'تسليم :days يومًا',
         'photo_soon' => 'الصورة قريبًا',
     ],

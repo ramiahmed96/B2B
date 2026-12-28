@@ -115,11 +115,13 @@ class Product extends Model
 
     public function leadTimeLabel(): ?string
     {
-        return $this->lead_time_days === null ? null : 'Lead time '.$this->lead_time_days.' days';
+        return $this->lead_time_days === null
+            ? null
+            : __('ui.card.lead_value', ['days' => $this->lead_time_days]);
     }
 
     public function moqLabel(): string
     {
-        return 'MOQ '.number_format($this->moq).' '.$this->unit;
+        return __('ui.card.moq_value', ['qty' => number_format($this->moq), 'unit' => $this->unit]);
     }
 }

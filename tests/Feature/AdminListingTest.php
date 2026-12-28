@@ -144,6 +144,61 @@ class AdminListingTest extends TestCase
         Storage::disk('product_photos')->assertExists($product->image_path);
     }
 
+    public function test_editing_a_listing_keeps_its_per_country_lead_times(): void
+    {
+        $admin = $this->admin();
+
+        $product = Product::query()
+            ->whereHas('destinations', fn ($query) => $query->whereNotNull('country_id')->where('lead_time_days', '!=', 3))
+            ->firstOrFail();
+
+        $kept = $product->destinations->firstWhere(fn ($destination) => $destination->country_id !== null);
+        $extra = Country::query()->whereNotIn('id', $product->destinations->pluck('country_id')->filter())->firstOrFail();
+
+        $this->actingAs($admin);
+
+        Livewire::test(AdminProducts::class)
+            ->call('edit', $product->id)
+            ->set('destination_lead', '3')
+            ->set('destination_ids', array_merge(
+                $product->destinations->pluck('country_id')->filter()->map(fn ($id) => (int) $id)->all(),
+                [$extra->id],
+            ))
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $fresh = $product->fresh();
+
+        $this->assertSame(
+            (int) $kept->lead_time_days,
+            (int) $fresh->destinations->firstWhere('country_id', $kept->country_id)->lead_time_days,
+        );
+        $this->assertSame(3, (int) $fresh->destinations->firstWhere('country_id', $extra->id)->lead_time_days);
+    }
+
+    public function test_arabic_pages_carry_arabic_labels_and_country_names(): void
+    {
+        $product = Product::query()
+            ->whereHas('destinations', fn ($query) => $query->whereNotNull('country_id'))
+            ->firstOrFail();
+
+        $country = $product->destinations->firstWhere(fn ($destination) => $destination->country_id !== null)->country;
+
+        $this->post(route('locale.switch', 'ar'))->assertRedirect();
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('أقل كمية للطلب')
+            ->assertSee($country->fresh()->name_ar);
+    }
+
+    public function test_every_market_has_an_arabic_name(): void
+    {
+        $missing = Country::query()->where('is_active', true)->get()->filter(fn ($country) => blank($country->name_ar));
+
+        $this->assertCount(0, $missing, 'Countries without an Arabic name: '.$missing->pluck('code')->implode(', '));
+    }
+
     public function test_a_guest_cannot_reach_the_listings_screen(): void
     {
         $this->get(route('admin.products'))->assertRedirect(route('login'));

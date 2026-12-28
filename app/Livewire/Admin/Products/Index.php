@@ -179,14 +179,29 @@ class Index extends Component
             ],
         );
 
+        // A listing can carry its own lead time per destination. Editing keeps
+        // those numbers: the form's single lead time only fills gaps, so no
+        // seeded figure is flattened just because the form is simpler.
+        $existing = $product->destinations()
+            ->get()
+            ->keyBy(fn ($destination) => $destination->country_id ?? 'anywhere');
+
         $product->destinations()->delete();
 
+        $fallback = (int) $data['destination_lead'];
+
         if ($this->ships_anywhere) {
-            $product->destinations()->create(['country_id' => null, 'lead_time_days' => (int) $data['destination_lead']]);
+            $product->destinations()->create([
+                'country_id' => null,
+                'lead_time_days' => (int) ($existing->get('anywhere')?->lead_time_days ?? $fallback),
+            ]);
         }
 
         foreach (array_unique(array_map('intval', $this->destination_ids)) as $countryId) {
-            $product->destinations()->create(['country_id' => $countryId, 'lead_time_days' => (int) $data['destination_lead']]);
+            $product->destinations()->create([
+                'country_id' => $countryId,
+                'lead_time_days' => (int) ($existing->get($countryId)?->lead_time_days ?? $fallback),
+            ]);
         }
 
         ActivityLog::record(

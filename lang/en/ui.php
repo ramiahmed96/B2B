@@ -116,7 +116,7 @@ return [
     ],
     'card' => [
         'anywhere' => 'Anywhere',
-        'days' => ':days days',
+        'days' => ':days days', 'moq_value' => 'MOQ :qty :unit', 'lead_value' => 'Lead time :days days',
         'verified' => 'Verified', 'request_quote' => 'Request quote', 'lead' => ':days day lead',
         'photo_soon' => 'Photo coming soon',
     ],
