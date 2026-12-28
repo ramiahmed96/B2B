@@ -569,3 +569,9 @@ small, .text-sm { font-size: 0.875rem; }
 
 /* Keep the primary button readable inside the nav (element rule would win). */
 .nav .btn--primary, .nav .btn--primary:hover { color: #fff; }
+
+/* Mobile top bar: brand + the one primary action, nothing wrapping. */
+@media (max-width: 639px) {
+  .nav > a:not(.btn), .nav > form { display: none; }
+  .topbar__inner { min-height: 60px; flex-wrap: nowrap; }
+}
