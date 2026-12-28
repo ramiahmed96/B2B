@@ -50,7 +50,6 @@ Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 | `frozen-vegetables.jpg` | [Frozen peas.JPG](https://commons.wikimedia.org/wiki/File%3AFrozen_peas.JPG) | Photo by and (c) 2007 Jina Lee | CC BY-SA 3.0 |
 | `handmade-rug.jpg` | [Farwayart-handmade-felt-rug3.jpg](https://commons.wikimedia.org/wiki/File%3AFarwayart-handmade-felt-rug3.jpg) | Sr3207 | CC BY-SA 4.0 |
 | `copper-brass.jpg` | [Tray Stand MET DP108435.jpg](https://commons.wikimedia.org/wiki/File%3ATray_Stand_MET_DP108435.jpg) | Unknown | CC0 |
-| `glass-containers.jpg` | [Od ss bron.jpg](https://commons.wikimedia.org/wiki/File%3AOd_ss_bron.jpg) | 赤猫法師 | CC BY-SA 4.0 |
 | `pumps-valves.jpg` | [Industrial hydraulic piston pump.jpg](https://commons.wikimedia.org/wiki/File%3AIndustrial_hydraulic_piston_pump.jpg) | Klankbeeld | CC BY-SA 4.0 |
 | `strawberries.jpg` | [Still life with strawberries in a crystal bowl.jpg](https://commons.wikimedia.org/wiki/File%3AStill_life_with_strawberries_in_a_crystal_bowl.jpg) | W.carter | CC BY-SA 4.0 |
 | `basketry.jpg` | [1950s Wicker Woven Musical Sewing Basket - ivorybird (12398155865).jpg](https://commons.wikimedia.org/wiki/File%3A1950s_Wicker_Woven_Musical_Sewing_Basket_-_ivorybird_%2812398155865%29.jpg) | Wicker Paradise from New Rochelle, United States | CC BY 2.0 |

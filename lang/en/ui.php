@@ -53,6 +53,8 @@ return [
         'three_title' => 'Order and track', 'three_body' => 'Turn the awarded quote into an order and follow each shipping milestone with its paperwork.',
     ],
     'card' => [
+        'anywhere' => 'Anywhere',
+        'days' => ':days days',
         'verified' => 'Verified', 'request_quote' => 'Request quote', 'lead' => ':days day lead',
         'photo_soon' => 'Photo coming soon',
     ],

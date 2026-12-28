@@ -248,7 +248,6 @@ class ProductSeeder extends Seeder
             'frozen-vegetables' => 'frozen-vegetables.jpg',
             'handmade-rugs' => 'handmade-rug.jpg',
             'copper-and-brass' => 'copper-brass.jpg',
-            'glass-containers' => 'glass-containers.jpg',
             'pumps-and-valves' => 'pumps-valves.jpg',
             'strawberries' => 'strawberries.jpg',
             'basketry' => 'basketry.jpg',
