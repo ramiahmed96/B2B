@@ -18,8 +18,11 @@ return [
     | and the mark below (or APP_NAME / B2B_BRAND_MARK in .env) and nothing else.
     */
     'brand' => [
-        'name' => env('APP_NAME', 'B2B Marketplace'),
-        'mark' => env('B2B_BRAND_MARK', 'B2B'),
+        // The wordmark and the logo monogram. The country suffix is appended at
+        // render time from the trading country the visitor selected.
+        'name' => env('APP_NAME', 'Exshad'),
+        'name_ar' => env('B2B_BRAND_NAME_AR', 'Exshad'),
+        'mark' => env('B2B_BRAND_MARK', 'EX'),
         'tagline_key' => 'ui.brand.tagline',
     ],
 

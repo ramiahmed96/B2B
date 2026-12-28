@@ -1,6 +1,14 @@
 <?php
 
 return [
+    'show' => [
+        'shipping' => 'Shipping destinations', 'shipping_sub' => 'Where this listing can be shipped and how long it takes.',
+        'anywhere_note' => 'This supplier ships worldwide.', 'moq' => 'Minimum order', 'unit_price' => 'Unit price',
+        'supplier' => 'Supplier', 'origin' => 'Ships from', 'verified' => 'Verified supplier',
+        'description' => 'About this listing', 'more' => 'More in this trade line', 'quote' => 'Request a quote',
+        'quote_note' => 'The quote flow lands in a later phase; the request is honest about it.',
+        'lead' => ':days days', 'back' => 'All listings',
+    ],
     'brand' => ['tagline' => 'Import and export, source to shipment.'],
     'nav' => [
         'categories' => 'Categories', 'how' => 'How it works', 'signin' => 'Sign in',

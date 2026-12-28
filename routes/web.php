@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', HomeController::class)->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/media/product/{product}.svg', ProductImageController::class)->name('product.image');
 Route::get('/rfq/{product}', fn (\App\Models\Product $product) => view('public.rfq.show', ['product' => $product]))
     ->name('rfq.create');

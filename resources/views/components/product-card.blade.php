@@ -1,6 +1,6 @@
 @props(['product'])
 <article class="product-card">
-    <a class="product-card__media" href="{{ route('rfq.create', $product) }}" aria-label="{{ __('ui.card.request_quote') }}: {{ $product->displayName() }}">
+    <a class="product-card__media" href="{{ route('products.show', $product) }}" aria-label="{{ __('ui.card.request_quote') }}: {{ $product->displayName() }}">
         <img src="{{ $product->imageUrl() }}" alt="{{ $product->displayName() }}" width="800" height="600" loading="lazy" decoding="async">
         @if ($product->supplier?->is_verified)
             <span class="product-card__flag"><x-icon name="shield" :size="12" /> {{ __('ui.card.verified') }}</span>

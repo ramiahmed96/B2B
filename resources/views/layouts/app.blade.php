@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', config('b2b.brand.name'))</title>
+    <title>@yield('title', \App\Support\Brand::name())</title>
     <meta name="description" content="@yield('meta_description', __('ui.hero.lede'))">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @livewireStyles
@@ -12,8 +12,8 @@
     <header class="topbar">
         <div class="container topbar__inner">
             <a class="brand" href="{{ route('home') }}">
-                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
-                <span>{{ config('b2b.brand.name') }}</span>
+                <span class="brand__mark" aria-hidden="true">{{ \App\Support\Brand::mark() }}</span>
+                <span>{{ \App\Support\Brand::name() }}</span>
             </a>
             <nav class="nav" aria-label="{{ __('ui.nav.categories') }}">
                 <details class="megamenu">
@@ -80,9 +80,9 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <div class="cluster" style="gap: var(--space-3);">
-                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
+                <span class="brand__mark" aria-hidden="true">{{ \App\Support\Brand::mark() }}</span>
                 <div>
-                    <strong style="color:#fff; display:block; font-size:0.95rem;">{{ config('b2b.brand.name') }}</strong>
+                    <strong style="color:#fff; display:block; font-size:0.95rem;">{{ \App\Support\Brand::name() }}</strong>
                     <span class="text-sm">{{ __('ui.brand.tagline') }}</span>
                 </div>
             </div>

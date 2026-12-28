@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', config('b2b.brand.name').' - import and export marketplace')
+@section('title', \App\Support\Brand::name().' - import and export marketplace')
 
 @section('content')
 <section class="hero">

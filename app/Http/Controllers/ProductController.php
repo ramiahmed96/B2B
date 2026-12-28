@@ -62,4 +62,29 @@ class ProductController extends Controller
             'activeCategory' => $category,
         ]);
     }
+
+    /**
+     * The page a buyer lands on from a card: the product, who supplies it, and
+     * where it can actually be shipped with the lead time per destination.
+     */
+    public function show(Product $product): View
+    {
+        abort_unless($product->status === 'published', 404);
+
+        $product->load(['category.parent', 'supplier.country', 'destinations.country']);
+
+        $siblings = Product::query()
+            ->published()
+            ->where('category_id', $product->category_id)
+            ->whereKeyNot($product->getKey())
+            ->with(['category.parent', 'supplier.country'])
+            ->limit(3)
+            ->get();
+
+        return view('public.products.show', [
+            'product' => $product,
+            'destinations' => $product->destinations,
+            'siblings' => $siblings,
+        ]);
+    }
 }

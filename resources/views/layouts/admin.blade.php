@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? __('ui.admin.control_room') }} &middot; {{ config('b2b.brand.name') }}</title>
+    <title>{{ $title ?? __('ui.admin.control_room') }} &middot; {{ \App\Support\Brand::name() }}</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @livewireStyles
 </head>
@@ -11,10 +11,10 @@
     <div class="shell">
         <aside class="shell__sidebar" id="admin-sidebar">
             <div class="shell__brand">
-                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
+                <span class="brand__mark" aria-hidden="true">{{ \App\Support\Brand::mark() }}</span>
                 <div>
                     <strong>{{ __('ui.admin.control_room') }}</strong>
-                    <span>{{ config('b2b.brand.name') }}</span>
+                    <span>{{ \App\Support\Brand::name() }}</span>
                 </div>
             </div>
 
