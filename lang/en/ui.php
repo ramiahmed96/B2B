@@ -201,6 +201,7 @@ return [
         'unit_price' => 'Unit price',
         'unit_price_usd' => 'Unit price (USD)',
         'valid_until' => 'Valid until',
+        'total' => 'Quote total',
         'totals' => 'Totals',
         'waiting' => 'Waiting for the supplier to answer.',
         'no_message' => 'No message attached.',

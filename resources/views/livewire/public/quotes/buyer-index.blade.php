@@ -87,7 +87,7 @@
                                             </div>
                                         @endif
                                         <div class="breakdown__total">
-                                            <dt>{{ __('ui.rfq.total') }}</dt>
+                                            <dt>{{ __('ui.quote.total') }}</dt>
                                             <dd>{{ \App\Support\Money::format($totals['total']) }}</dd>
                                         </div>
                                     </dl>
