@@ -92,3 +92,16 @@ Each file below was opened and checked against the listing it is attached to.
 | pump-centrifugal.jpg | Reynolds Corliss Pump - Jacksonville Water System.jpg | [https://commons.wikimedia.org/wiki/File%3AReynolds_Corliss_Pump_-_Jacksonville_Water_System.jpg](https://commons.wikimedia.org/wiki/File%3AReynolds_Corliss_Pump_-_Jacksonville_Water_System.jpg) | Thomas Fehring | CC BY-SA 4.0 |
 | towels-hotel-bundle.jpg | Stacks-of-gym-towels-on-wood-bench.jpg | [https://commons.wikimedia.org/wiki/File%3AStacks-of-gym-towels-on-wood-bench.jpg](https://commons.wikimedia.org/wiki/File%3AStacks-of-gym-towels-on-wood-bench.jpg) | Brandon.wiggins | CC BY-SA 3.0 |
 | towels-bath-500gsm.jpg | Towels-2822910 960 720.jpg | [https://commons.wikimedia.org/wiki/File%3ATowels-2822910_960_720.jpg](https://commons.wikimedia.org/wiki/File%3ATowels-2822910_960_720.jpg) | Johan Jim | CC BY-SA 4.0 |
+
+## Per-listing sourcing pass, batch 2 (December 2026)
+
+| File | Source | Author | Licence |
+| --- | --- | --- | --- |
+| pickles-jars.jpg | [https://commons.wikimedia.org/wiki/File%3AGlasses_of_pickled_cucumbers_3.jpg](https://commons.wikimedia.org/wiki/File%3AGlasses_of_pickled_cucumbers_3.jpg) | Shisma | CC BY 4.0 |
+| cotton-shirt.jpg | [https://commons.wikimedia.org/wiki/File%3AShirt%2C_man%27s_%28AM_1965.78.268-15%29.jpg](https://commons.wikimedia.org/wiki/File%3AShirt%2C_man%27s_%28AM_1965.78.268-15%29.jpg) | Elizabeth Marsden Bedggood | CC BY 4.0 |
+| grapes-white.jpg | [https://commons.wikimedia.org/wiki/File%3AGrapes%2C_Dry_Creek_Valley-7705.jpg](https://commons.wikimedia.org/wiki/File%3AGrapes%2C_Dry_Creek_Valley-7705.jpg) | Frank Schulenburg | CC BY-SA 4.0 |
+| grapes-red.jpg | [https://commons.wikimedia.org/wiki/File%3A2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg](https://commons.wikimedia.org/wiki/File%3A2021-07-11_13_07_30_Red_table_grapes_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg) | Famartin | CC BY-SA 4.0 |
+| fig-jam-jars.jpg | [https://commons.wikimedia.org/wiki/File%3AConfiture_de_figues%2C_bocaux.jpg](https://commons.wikimedia.org/wiki/File%3AConfiture_de_figues%2C_bocaux.jpg) | Cjp24 | CC BY-SA 4.0 |
+| mango-puree.jpg | [https://commons.wikimedia.org/wiki/File%3AMango_pulp.jpg](https://commons.wikimedia.org/wiki/File%3AMango_pulp.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 3.0 |
+| tahini-bowl.jpg | [https://commons.wikimedia.org/wiki/File%3ATahini_with_oil.JPG](https://commons.wikimedia.org/wiki/File%3ATahini_with_oil.JPG) | Miansari66 | CC0 |
+| halva-block.jpg | [https://commons.wikimedia.org/wiki/File%3AIraqi_Halva-Mosul_02.jpg](https://commons.wikimedia.org/wiki/File%3AIraqi_Halva-Mosul_02.jpg) | Abdulsalam Al Dabbagh | CC BY-SA 4.0 |
