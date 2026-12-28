@@ -106,7 +106,8 @@ class ProductListingTest extends TestCase
         $product->update(['image_path' => null]);
 
         $this->assertFalse($product->fresh()->hasPhoto());
-        $this->assertSame(route('product.image', $product), $product->fresh()->imageUrl());
+        // The tile URL carries a version so a changed tile is never served from cache.
+        $this->assertStringStartsWith(route('product.image', $product), $product->fresh()->imageUrl());
     }
 
     public function test_the_card_renders_a_photo_when_one_exists(): void

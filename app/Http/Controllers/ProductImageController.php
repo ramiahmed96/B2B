@@ -15,9 +15,12 @@ class ProductImageController extends Controller
     {
         // Neutral placeholder: a sand tile with the trade-line monogram, so a grid that
         // mixes photographs and fallbacks still reads as deliberate rather than broken.
-        $name = (string) ($product->category?->name ?? $product->name);
+        // The tile follows the reader's language: the trade line name and the caption
+        // are translated, so an Arabic grid never shows an English placeholder.
+        $name = (string) ($product->category?->displayName() ?? $product->displayName());
         $monogram = mb_strtoupper(mb_substr(trim($name), 0, 1));
         $label = mb_strimwidth($name, 0, 26, '…');
+        $caption = (string) __('ui.card.photo_soon');
 
         $svg = <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img">
@@ -40,7 +43,7 @@ class ProductImageController extends Controller
   <text x="400" y="392" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif"
         font-size="22" font-weight="600" fill="#3B4A43">{$label}</text>
   <text x="400" y="424" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif"
-        font-size="16" fill="#6A756E" letter-spacing="1.5">PHOTO COMING SOON</text>
+        font-size="16" fill="#6A756E" letter-spacing="1.5">{$caption}</text>
 </svg>
 SVG;
 

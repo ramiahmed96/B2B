@@ -180,6 +180,7 @@ return [
         'request_heading' => 'Send a request to this supplier',
         'back_to_listing' => 'Back to the listing',
         'quantity' => 'Quantity',
+        'below_moq_note' => 'Below the minimum order, so this is priced at :moq.',
         'min_note' => 'Minimum order: :moq',
         'destination' => 'Ship to',
         'destination_any' => 'Any market',

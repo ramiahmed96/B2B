@@ -67,6 +67,11 @@
 
         <div class="panel">
             <span class="stat__label">{{ __('ui.rfq.estimate') }}</span>
+            @if ($belowMinimum)
+                <p class="text-sm" style="margin: var(--space-2) 0 0; color: var(--bad-fg);">
+                    {{ __('ui.quote.below_moq_note', ['moq' => $product->moqLabel()]) }}
+                </p>
+            @endif
             <dl class="breakdown">
                 <div>
                     <dt>{{ __('ui.quote.quantity') }}</dt>

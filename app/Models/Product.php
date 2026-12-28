@@ -105,7 +105,7 @@ class Product extends Model
             return asset('media/products/'.$this->image_path);
         }
 
-        return route('product.image', $this);
+        return route('product.image', ['product' => $this, 'v' => 2]);
     }
 
     public function hasPhoto(): bool

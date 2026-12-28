@@ -180,6 +180,7 @@ return [
         'request_heading' => 'أرسل طلبًا إلى هذا المورّد',
         'back_to_listing' => 'العودة إلى العرض',
         'quantity' => 'الكمية',
+        'below_moq_note' => 'أقل من الحد الأدنى للطلب، لذلك السعر محسوب على :moq.',
         'min_note' => 'الحد الأدنى للطلب: :moq',
         'destination' => 'الشحن إلى',
         'destination_any' => 'أي سوق',

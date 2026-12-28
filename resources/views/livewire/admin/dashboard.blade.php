@@ -72,7 +72,15 @@
                                     <div class="cell-sub">{{ $user->email }}</div>
                                 </td>
                                 <td>{{ $user->country?->label() ?? '-' }}</td>
-                                <td><x-badge status="draft" :label="$user->getRoleNames()->first() ?? 'buyer'" /></td>
+                                <td>
+                                    <span class="cluster" style="gap: var(--space-1);">
+                                        @forelse ($user->getRoleNames() as $role)
+                                            <x-badge status="draft" :label="$role" />
+                                        @empty
+                                            <x-badge status="draft" :label="'buyer'" />
+                                        @endforelse
+                                    </span>
+                                </td>
                                 <td class="cell-sub">{{ $user->created_at?->format('d M Y') }}</td>
                             </tr>
                         @empty

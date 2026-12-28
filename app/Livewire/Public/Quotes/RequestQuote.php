@@ -70,10 +70,14 @@ class RequestQuote extends Component
 
     public function render(): View
     {
-        $totals = Pricing::orderTotals((float) $this->product->price_min, max(1, $this->quantity));
+        // Never price below the listing's minimum order: a quantity under the MOQ
+        // is not a deal the supplier can accept, so the estimate shows the floor.
+        $pricedQuantity = max((int) $this->quantity, (int) $this->product->moq);
+        $totals = Pricing::orderTotals((float) $this->product->price_min, $pricedQuantity);
 
         return view('livewire.public.quotes.request-quote', [
             'totals' => $totals,
+            'belowMinimum' => (int) $this->quantity < (int) $this->product->moq,
             'feePercent' => Pricing::feePercent(),
             'taxPercent' => Pricing::taxPercent(),
             'countries' => Country::query()->active()->ordered()->get(),
