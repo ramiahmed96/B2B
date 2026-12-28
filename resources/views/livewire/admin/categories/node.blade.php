@@ -1,7 +1,7 @@
 <li wire:key="category-{{ $node->id }}">
     <div class="tree__row">
         <div class="tree__name">
-            <span class="tree__icon" aria-hidden="true">{{ $node->icon ?? '+' }}</span>
+            <span class="tree__icon" aria-hidden="true">{{ strtoupper(substr($node->name, 0, 1)) }}</span>
             <span>{{ $node->name }}</span>
             @unless ($node->is_active)
                 <x-badge status="suspended" label="Hidden" />

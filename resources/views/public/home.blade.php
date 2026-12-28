@@ -42,7 +42,7 @@
                     <article class="card">
                         <div class="card__body">
                             <div class="cluster">
-                                <span class="tree__icon" aria-hidden="true">{{ $category->icon ?? '+' }}</span>
+                                <span class="tree__icon" aria-hidden="true">{{ strtoupper(substr($category->name, 0, 1)) }}</span>
                                 <h3 style="margin:0;">{{ $category->name }}</h3>
                             </div>
                             @if ($category->description)
@@ -69,7 +69,7 @@
                     Supplier profiles, catalogues, RFQs, messaging, orders and disputes follow in the roadmap below.</p>
                     <div class="cluster">
                         <x-badge status="approved" label="Live now: accounts, roles, countries, categories" />
-                        <x-badge status="pending" label="Next: business profiles &amp; verification" />
+                        <x-badge status="pending" label="Next: business profiles & verification" />
                     </div>
                 </div>
             </div>

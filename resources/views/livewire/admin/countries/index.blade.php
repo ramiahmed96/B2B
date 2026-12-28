@@ -32,8 +32,13 @@
                     @forelse ($countries as $country)
                         <tr wire:key="country-{{ $country->id }}">
                             <td>
-                                <div class="strong">{{ $country->label() }}</div>
-                                <div class="muted text-sm">{{ $country->code }} &middot; {{ $country->currency_code }}</div>
+                                <div class="cluster" style="gap: var(--space-2);">
+                                    <span class="badge badge--plain code-chip">{{ $country->code }}</span>
+                                    <span class="strong">{{ $country->label() }}</span>
+                                </div>
+                                <div class="muted text-sm">
+                                    <span dir="auto">{{ $country->native_name }}</span> &middot; {{ $country->currency_code }}
+                                </div>
                             </td>
                             <td>
                                 @if ($country->is_default)

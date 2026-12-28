@@ -13,7 +13,7 @@
         <div class="card">
             <div class="card__header"><h2>Country access</h2></div>
             <div class="card__body stack">
-                @foreach ($countries as $country)
+                @foreach ($countries->take(8) as $country)
                     <div class="cluster cluster--between">
                         <span class="text-sm">{{ $country->label() }}</span>
                         <span class="cluster">
@@ -25,6 +25,9 @@
                         </span>
                     </div>
                 @endforeach
+                @if ($countries->count() > 8)
+                    <p class="muted text-sm" style="margin:0;">and {{ $countries->count() - 8 }} more markets</p>
+                @endif
                 <a class="btn btn--sm" href="{{ route('admin.countries') }}">Manage countries</a>
             </div>
         </div>

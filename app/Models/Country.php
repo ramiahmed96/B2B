@@ -51,6 +51,6 @@ class Country extends Model
 
     public function label(): string
     {
-        return trim(($this->flag_emoji ? $this->flag_emoji.' ' : '').$this->name);
+        return $this->name;
     }
 }

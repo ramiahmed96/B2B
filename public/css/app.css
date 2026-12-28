@@ -108,7 +108,7 @@ small, .text-sm { font-size: 0.875rem; }
 .flash--error { background: var(--danger-tint); color: #8c1d18; border: 1px solid #f0c8c4; }
 .flash--info { background: #eef4fb; color: #1c3f66; border: 1px solid #d3e2f4; }
 
-.shell { min-height: 100vh; display: grid; grid-template-columns: 1fr; }
+.shell { min-height: 100vh; display: grid; grid-template-columns: 1fr; background: var(--surface-alt); }
 .shell__sidebar { background: #0e2a22; color: #d7e6e0; padding: var(--space-4); display: none; }
 .shell__sidebar.is-open { display: block; }
 .shell__brand { color: #fff; font-weight: 700; display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-5); }
@@ -120,7 +120,10 @@ small, .text-sm { font-size: 0.875rem; }
 .shell__bar h1 { font-size: 1.05rem; margin: 0; }
 .shell__content { padding: var(--space-4); }
 @media (min-width: 900px) {
-  .shell { grid-template-columns: 248px minmax(0, 1fr); }
+  .shell {
+    grid-template-columns: 248px minmax(0, 1fr);
+    background: linear-gradient(to right, #0e2a22 0 248px, var(--surface-alt) 248px);
+  }
   .shell__sidebar { display: block; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
   .shell__toggle { display: none; }
   .shell__content { padding: var(--space-5); }
@@ -148,3 +151,24 @@ small, .text-sm { font-size: 0.875rem; }
 .toast { position: fixed; left: 50%; bottom: var(--space-5); transform: translateX(-50%) translateY(140%); background: #0e2a22; color: #fff; padding: var(--space-3) var(--space-4); border-radius: var(--radius); box-shadow: var(--shadow); font-size: 0.9rem; z-index: 60; transition: transform 200ms ease; max-width: min(92vw, 460px); }
 .toast.is-visible { transform: translateX(-50%) translateY(0); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.code-chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; background: var(--surface-alt); color: var(--ink-soft); }
+.tree__icon { font-weight: 700; font-size: 0.78rem; color: var(--brand-dark); }
+
+/* Mobile: the admin sidebar becomes a drawer over the content, and the bar
+   drops the role badge so the title and actions stay on one line. */
+@media (max-width: 899px) {
+  .shell__sidebar.is-open {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 84%;
+    max-width: 320px;
+    z-index: 40;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+  }
+  .shell__bar .badge { display: none; }
+}
