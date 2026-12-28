@@ -55,3 +55,25 @@ Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 | `basketry.jpg` | [1950s Wicker Woven Musical Sewing Basket - ivorybird (12398155865).jpg](https://commons.wikimedia.org/wiki/File%3A1950s_Wicker_Woven_Musical_Sewing_Basket_-_ivorybird_%2812398155865%29.jpg) | Wicker Paradise from New Rochelle, United States | CC BY 2.0 |
 | `bags-wallets.jpg` | [Leather handbag by Les cuirs d'Agathe (DSC07738).jpg](https://commons.wikimedia.org/wiki/File%3ALeather_handbag_by_Les_cuirs_d%27Agathe_%28DSC07738%29.jpg) | Trougnouf (Benoit Brummer), Les cuirs d'Agathe | CC BY 4.0 |
 | `labels-sleeves.jpg` | [Vel met twaalf Dendria Aalst-merklabels - SJ-F0273.jpg](https://commons.wikimedia.org/wiki/File%3AVel_met_twaalf_Dendria_Aalst-merklabels_-_SJ-F0273.jpg) | Erfgoed Denderland | CC BY-SA 4.0 |
+
+## Removed after the subject audit (December 2026)
+
+These files were licensed but did not show the product they were attached to, so
+they were removed from the catalogue and from the site. They are kept here only
+so the record of what was licensed stays complete.
+
+| File | Why it was removed |
+| --- | --- |
+| bags-wallets.jpg | A leather handbag, not a canvas tote or a wallet |
+| caps.jpg | A printed notice about bottle caps, not the caps themselves |
+| cartons.jpg | A skateboarder in a skate park |
+| ceramic-tiles.jpg | A flat brown surface with no tile in it |
+| copper-brass.jpg | An ornate vessel, neither a lantern nor a tray |
+| detergent.jpg | A branded Japanese detergent label |
+| frozen-vegetables.jpg | Green peas, not artichokes or okra |
+| juice.jpg | A glass of juice, not concentrate or puree |
+| olive-oil.jpg | A branded bottle (Bertolli) |
+| paint.jpg | A weathered painted surface, not paint |
+| potatoes.jpg | Potato flowers, not potatoes |
+| pumps-valves.jpg | An industrial plant, not a valve or a pump |
+| woven-fabric.jpg | A swatch reference chart, not fabric |

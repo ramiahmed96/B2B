@@ -223,36 +223,36 @@ class ProductSeeder extends Seeder
             'citrus' => 'citrus-oranges.jpg',
             'dates' => 'dates.jpg',
             'grapes' => 'grapes.jpg',
-            'juices-and-concentrates' => 'juice.jpg',
             'onions-and-garlic' => 'onions.jpg',
-            'potatoes' => 'potatoes.jpg',
-            'olive-oil' => 'olive-oil.jpg',
             'cotton-yarn' => 'cotton-yarn.jpg',
-            'woven-fabrics' => 'woven-fabric.jpg',
-            'home-textiles' => 'woven-fabric.jpg',
             'towels-and-bedding' => 'towels.jpg',
             'marble-and-granite' => 'marble.jpg',
-            'ceramics-and-tiles' => 'ceramic-tiles.jpg',
             'cement-and-clinker' => 'cement.jpg',
             'insulation' => 'insulation.jpg',
             'fertilisers' => 'fertilisers.jpg',
             'industrial-salts' => 'salt.jpg',
-            'paints-and-coatings' => 'paint.jpg',
-            'detergents' => 'detergent.jpg',
             'glassware' => 'glassware.jpg',
             'finished-leather' => 'leather.jpg',
             'footwear' => 'shoes.jpg',
-            'corrugated-cartons' => 'cartons.jpg',
-            'caps-and-closures' => 'caps.jpg',
             'essential-oils' => 'essential-oil.jpg',
-            'frozen-vegetables' => 'frozen-vegetables.jpg',
             'handmade-rugs' => 'handmade-rug.jpg',
-            'copper-and-brass' => 'copper-brass.jpg',
-            'pumps-and-valves' => 'pumps-valves.jpg',
             'strawberries' => 'strawberries.jpg',
             'basketry' => 'basketry.jpg',
-            'bags-and-wallets' => 'bags-wallets.jpg',
             'labels-and-shrink-sleeves' => 'labels-sleeves.jpg',
+        ];
+
+        // Photos that only fit some listings in a trade line: a listing whose
+        // product the photo does not show keeps the drawn tile instead. Null
+        // means no photo even when the trade line has one.
+        $photoExceptions = [
+            'grey-clinker-bulk' => null,
+            'egyptian-lemons-class-i' => null,
+            'cut-glass-serving-bowl' => null,
+            'rock-wool-insulation-board' => null,
+            'fresh-garlic-peeled-cloves' => null,
+            'safety-boot-steel-toe' => null,
+            'frozen-strawberries-iqf' => null,
+            'cotton-duvet-cover-200-tc' => null,
         ];
 
         // Suppliers are matched to their trade line, so a copper tray is listed by
@@ -312,8 +312,10 @@ class ProductSeeder extends Seeder
                         'unit' => $unit,
                         'status' => 'published',
                         'is_featured' => $position === 0,
-                        'image_path' => isset($photos[$categorySlug]) && is_file(public_path('media/products/'.$photos[$categorySlug]))
-                            ? $photos[$categorySlug] : null,
+                        'image_path' => array_key_exists(Str::slug($name), $photoExceptions)
+                            ? $photoExceptions[Str::slug($name)]
+                            : (isset($photos[$categorySlug]) && is_file(public_path('media/products/'.$photos[$categorySlug]))
+                                ? $photos[$categorySlug] : null),
                         'lead_time_days' => 7 + (($index * 3) % 5) * 7,
                     ],
                 );
