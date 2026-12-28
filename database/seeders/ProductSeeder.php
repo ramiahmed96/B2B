@@ -270,10 +270,15 @@ class ProductSeeder extends Seeder
             'tahini-800g-jar' => 'tahini-bowl.jpg',
             'plain-halva-1kg-block' => 'halva-block.jpg',
             'mens-cotton-shirt-cut-and-sew' => 'cotton-shirt.jpg',
-            'early-sweet-white-grapes' => 'grapes-white.jpg',
             'crimson-seedless-grapes' => 'grapes-red.jpg',
             'fig-jam-private-label' => 'fig-jam-jars.jpg',
             'mango-puree-aseptic' => 'mango-puree.jpg',
+            'giza-86-combed-cotton-yarn-ne-30' => 'cotton-yarn-cones.jpg',
+            'twill-bottom-weight-240-gsm' => 'cotton-twill-blue.jpg',
+            'poplin-shirting-120-gsm' => 'cotton-weave-macro.jpg',
+            'kids-jersey-set-100-cotton' => 'kids-jersey-tee.jpg',
+            'safety-boot-steel-toe' => 'safety-boots.jpg',
+            'hdpe-film-grade-pellets' => 'hdpe-pellets.jpg',
         ];
 
         // Suppliers are matched to their trade line, so a copper tray is listed by

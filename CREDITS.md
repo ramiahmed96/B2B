@@ -105,3 +105,15 @@ Each file below was opened and checked against the listing it is attached to.
 | mango-puree.jpg | [https://commons.wikimedia.org/wiki/File%3AMango_pulp.jpg](https://commons.wikimedia.org/wiki/File%3AMango_pulp.jpg) | Gaurav Dhwaj Khadka | CC BY-SA 3.0 |
 | tahini-bowl.jpg | [https://commons.wikimedia.org/wiki/File%3ATahini_with_oil.JPG](https://commons.wikimedia.org/wiki/File%3ATahini_with_oil.JPG) | Miansari66 | CC0 |
 | halva-block.jpg | [https://commons.wikimedia.org/wiki/File%3AIraqi_Halva-Mosul_02.jpg](https://commons.wikimedia.org/wiki/File%3AIraqi_Halva-Mosul_02.jpg) | Abdulsalam Al Dabbagh | CC BY-SA 4.0 |
+
+## Per-listing sourcing pass, batch 3 (December 2026)
+
+| File | Source | Author | Licence |
+| --- | --- | --- | --- |
+| cotton-yarn-cones.jpg | [https://commons.wikimedia.org/wiki/File%3AYarn_57.jpg](https://commons.wikimedia.org/wiki/File%3AYarn_57.jpg) | Sergeev Pavel | CC0 |
+| cotton-twill-blue.jpg | [https://commons.wikimedia.org/wiki/File%3ABlue_chambray_cloth.JPG](https://commons.wikimedia.org/wiki/File%3ABlue_chambray_cloth.JPG) | Edward G. FitzGerald | CC BY-SA 3.0 |
+| cotton-weave-macro.jpg | [https://commons.wikimedia.org/wiki/File%3AMacro_image_of_Cotton_Fabric.jpg](https://commons.wikimedia.org/wiki/File%3AMacro_image_of_Cotton_Fabric.jpg) | Suyash Dwivedi | CC BY-SA 4.0 |
+| kids-jersey-tee.jpg | [https://commons.wikimedia.org/wiki/File%3AJanus_cotton_underwear_for_children.jpg](https://commons.wikimedia.org/wiki/File%3AJanus_cotton_underwear_for_children.jpg) | Bevaringstenestene / Museumssenteret i Hordaland | CC BY-SA 4.0 |
+| safety-boots.jpg | [https://commons.wikimedia.org/wiki/File%3AS3_safety_footwear.jpg](https://commons.wikimedia.org/wiki/File%3AS3_safety_footwear.jpg) | Francis Flinch | CC BY 3.0 |
+| REMOVED shoe-uppers-leather.jpg | [https://commons.wikimedia.org/wiki/File%3AThorogood_804-4200_safety_work_boots_cut_in_half.jpg](https://commons.wikimedia.org/wiki/File%3AThorogood_804-4200_safety_work_boots_cut_in_half.jpg) | Best For My Feet | CC BY 3.0 |
+| hdpe-pellets.jpg | [https://commons.wikimedia.org/wiki/File%3AUncolored_plastic_granules.jpg](https://commons.wikimedia.org/wiki/File%3AUncolored_plastic_granules.jpg) | Rohini | CC BY-SA 3.0 |
