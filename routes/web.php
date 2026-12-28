@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductImageController;
 use App\Livewire\Admin\Categories\Index as AdminCategories;
 use App\Livewire\Admin\Countries\Index as AdminCountries;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
@@ -19,6 +21,8 @@ use Illuminate\Support\Facades\Route;
 | later phases land. Registration is open but gated per country.
 */
 Route::get('/', HomeController::class)->name('home');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/media/product/{product}.svg', ProductImageController::class)->name('product.image');
 Route::post('/country/{code}', [CountryController::class, 'switch'])->name('country.switch');
 
 /*

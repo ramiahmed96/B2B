@@ -28,7 +28,17 @@ screen (a product filter matrix) where a React island is worth the extra build s
 
 ## What works today
 
-- **Public marketplace shell** at `/`: hero, the seeded category tree, and a country switcher.
+- **Storefront home** at `/`: search bar (query + category + country) that posts to the listing
+  route, a category rail, a live product grid, a verified-supplier strip, and the trust and
+  how-it-works material below the fold.
+- **Listings** at `/products`: published products with filters for text, trade line (root
+  categories include their children) and supplier country, paginated 24 to a page.
+- **Catalogue data**: `suppliers` (company, country, city, verified flag, years trading) and
+  `products` (name, category, supplier, price range, currency, MOQ, unit, status, featured),
+  seeded with 100 Egyptian export listings across the trade lines from 12 suppliers.
+- **Product imagery**: deterministic SVG tiles generated per product at
+  `/media/product/{id}.svg` (palette keyed to the trade line, cached immutably). No stock
+  photos, no external requests, no binary assets in the repo.
 - **Registration** with a trading country (Egypt preselected) and a country-level gate:
   a country with registration closed cannot be used to sign up.
 - **Sign in / sign out**, rate limited to five attempts per minute per email+IP.
@@ -122,8 +132,9 @@ Phase 2 onwards, in the order I would build them:
 
 1. **Business profiles and verification** - company profile, trade licences and documents,
    verification states (unverified / pending / verified / rejected), staff review queue.
-2. **Product catalogue** - products with images, variants, MOQ, price bands, documents
-   (COA, spec sheets), drafts and publishing.
+2. **Product catalogue** - done in a first cut (products, prices, MOQ, generated imagery,
+   listing filters). Still open: product detail pages, image uploads, documents per product,
+   variants and a vendor-side editor.
 3. **Search and filters** - category, country, MOQ, price range, verification status;
    a React island is worth it here for the multi-facet filter matrix.
 4. **RFQs and quoting** - buyer RFQ forms, supplier quotes, comparison view, award.
