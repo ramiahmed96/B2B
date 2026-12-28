@@ -47,3 +47,8 @@ Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
 [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/),
 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+| `frozen-vegetables.jpg` | [Frozen peas.JPG](https://commons.wikimedia.org/wiki/File%3AFrozen_peas.JPG) | Photo by and (c) 2007 Jina Lee | CC BY-SA 3.0 |
+| `handmade-rug.jpg` | [Farwayart-handmade-felt-rug3.jpg](https://commons.wikimedia.org/wiki/File%3AFarwayart-handmade-felt-rug3.jpg) | Sr3207 | CC BY-SA 4.0 |
+| `copper-brass.jpg` | [Tray Stand MET DP108435.jpg](https://commons.wikimedia.org/wiki/File%3ATray_Stand_MET_DP108435.jpg) | Unknown | CC0 |
+| `glass-containers.jpg` | [Od ss bron.jpg](https://commons.wikimedia.org/wiki/File%3AOd_ss_bron.jpg) | 赤猫法師 | CC BY-SA 4.0 |
+| `pumps-valves.jpg` | [Industrial hydraulic piston pump.jpg](https://commons.wikimedia.org/wiki/File%3AIndustrial_hydraulic_piston_pump.jpg) | Klankbeeld | CC BY-SA 4.0 |

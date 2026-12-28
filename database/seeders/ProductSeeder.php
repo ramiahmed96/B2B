@@ -245,6 +245,11 @@ class ProductSeeder extends Seeder
             'corrugated-cartons' => 'cartons.jpg',
             'caps-and-closures' => 'caps.jpg',
             'essential-oils' => 'essential-oil.jpg',
+            'frozen-vegetables' => 'frozen-vegetables.jpg',
+            'handmade-rugs' => 'handmade-rug.jpg',
+            'copper-and-brass' => 'copper-brass.jpg',
+            'glass-containers' => 'glass-containers.jpg',
+            'pumps-and-valves' => 'pumps-valves.jpg',
         ];
 
         $suppliers = Supplier::all();
