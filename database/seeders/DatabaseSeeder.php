@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             CountrySeeder::class,
             CurrencySeeder::class,
+            CommercialSettingSeeder::class,
             CategorySeeder::class,
             AdminUserSeeder::class,
             SupplierSeeder::class,

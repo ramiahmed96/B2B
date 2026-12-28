@@ -714,3 +714,11 @@ small, .text-sm { font-size: 0.875rem; }
 }
 
 .table--compact { min-width: 0; }
+
+/* ---------- cost breakdown ---------- */
+.breakdown { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; }
+.breakdown > div { display: flex; justify-content: space-between; gap: var(--space-4); font-size: 0.86rem; }
+.breakdown dt { color: var(--muted); margin: 0; }
+.breakdown dd { margin: 0; font-weight: 620; color: var(--ink-800); }
+.breakdown__total { border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.breakdown__total dd { font-weight: 700; }

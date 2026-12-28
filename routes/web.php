@@ -8,6 +8,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductImageController;
 use App\Livewire\Admin\Analytics\Index as AdminAnalytics;
+use App\Livewire\Admin\Commercial\Index as AdminCommercial;
 use App\Livewire\Admin\Categories\Index as AdminCategories;
 use App\Livewire\Admin\Countries\Index as AdminCountries;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
@@ -81,6 +82,9 @@ Route::middleware(['auth', 'verified', 'role:super-admin|admin|moderator'])
         Route::get('/analytics', AdminAnalytics::class)
             ->middleware('role:super-admin|admin')
             ->name('analytics');
+        Route::get('/commercial', AdminCommercial::class)
+            ->middleware('role:super-admin|admin')
+            ->name('commercial');
         Route::get('/countries', AdminCountries::class)
             ->middleware('role:super-admin|admin')
             ->name('countries');

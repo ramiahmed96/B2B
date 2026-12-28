@@ -32,6 +32,18 @@ return [
         'no_traffic_body' => 'Page views appear here as soon as someone opens the marketplace.',
         'system' => 'System', 'range' => 'Range', 'days' => ':count days',
     ],
+    'pricing' => [
+        'breakdown' => 'Cost per unit', 'base' => 'Supplier price', 'fee' => 'Platform fee (:percent)',
+        'tax' => 'Tax (:percent)', 'total' => 'Total per unit',
+        'note' => 'Indicative: the final figure depends on destination, quantity and the quote.',
+        'admin' => 'Fees & tax', 'admin_sub' => 'The platform fee and tax rate applied to every price and quote on the marketplace.',
+        'rates' => 'Rates', 'fee_label' => 'Platform fee (%)', 'tax_label' => 'Tax rate (%)',
+        'fee_hint' => 'Charged on top of the supplier price and kept by the marketplace.',
+        'tax_hint' => 'A single default rate for now; per-country tax arrives with the checkout.',
+        'save' => 'Save rates', 'saved' => 'Fees and tax updated. Every price follows.',
+        'sample' => 'What a US$ 100 unit becomes', 'sample_base' => 'Base US$ 100',
+        'sample_note' => 'Shown in the currency selected in the tab bar, like every other price.',
+    ],
     'brand' => ['tagline' => 'Import and export, source to shipment.'],
     'nav' => [
         'categories' => 'Categories', 'how' => 'How it works', 'signin' => 'Sign in',

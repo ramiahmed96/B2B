@@ -44,6 +44,8 @@
             <a class="btn btn--primary btn--lg btn--block" href="{{ route('rfq.create', $product) }}">
                 {{ __('ui.show.quote') }} <x-icon name="arrow" :size="16" />
             </a>
+
+            <x-cost-breakdown :product="$product" />
         </div>
     </div>
 
