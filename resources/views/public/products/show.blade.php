@@ -19,7 +19,7 @@
             </div>
 
             <div class="cluster" style="gap: var(--space-3);">
-                <span class="pill">{{ __('ui.show.moq') }}: {{ $product->moqLabel() }}</span>
+                <span class="pill">{{ $product->moqLabel() }}</span>
                 @if ($product->supplier?->is_verified)
                     <span class="badge badge--approved"><x-icon name="shield" :size="12" /> {{ __('ui.show.verified') }}</span>
                 @endif
@@ -60,11 +60,11 @@
                     <p class="muted" style="margin-bottom: var(--space-3);">{{ __('ui.show.anywhere_note') }}</p>
                 @endif
                 <div class="table-wrap">
-                    <table class="table">
+                    <table class="table" style="min-width: 0; width: 100%;">
                         <thead>
                             <tr>
                                 <th>{{ __('ui.admin.country') }}</th>
-                                <th>{{ __('ui.catalogue.lead') }}</th>
+                                <th>{{ __('ui.show.lead_time') }}</th>
                             </tr>
                         </thead>
                         <tbody>

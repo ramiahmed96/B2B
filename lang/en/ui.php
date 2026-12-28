@@ -7,7 +7,7 @@ return [
         'supplier' => 'Supplier', 'origin' => 'Ships from', 'verified' => 'Verified supplier',
         'description' => 'About this listing', 'more' => 'More in this trade line', 'quote' => 'Request a quote',
         'quote_note' => 'The quote flow lands in a later phase; the request is honest about it.',
-        'lead' => ':days days', 'back' => 'All listings',
+        'lead' => ':days days', 'lead_time' => 'Lead time', 'back' => 'All listings',
     ],
     'brand' => ['tagline' => 'Import and export, source to shipment.'],
     'nav' => [
