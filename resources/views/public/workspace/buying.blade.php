@@ -18,15 +18,27 @@
     </div>
 
     <div class="grid grid--3">
-        @foreach ([['rfq', __('ui.workspace.rfqs')], ['box', __('ui.workspace.orders')], ['file', __('ui.workspace.quotes')]] as [$icon, $label])
-            <div class="card">
-                <div class="card__body">
-                    <span class="cat-card__icon"><x-icon :name="$icon" :size="20" /></span>
-                    <h3 style="margin-top: var(--space-3);">{{ $label }}</h3>
-                    <p class="muted text-sm">{{ __('ui.workspace.soon') }}</p>
-                </div>
+        <a class="card" href="{{ route('account.quotes') }}">
+            <div class="card__body">
+                <span class="cat-card__icon"><x-icon name="file" :size="20" /></span>
+                <h3 style="margin-top: var(--space-3);">{{ __('ui.workspace.quotes') }}</h3>
+                <p class="muted text-sm">{{ __('ui.quote.buyer_sub') }}</p>
             </div>
-        @endforeach
+        </a>
+        <a class="card" href="{{ route('account.orders') }}">
+            <div class="card__body">
+                <span class="cat-card__icon"><x-icon name="box" :size="20" /></span>
+                <h3 style="margin-top: var(--space-3);">{{ __('ui.workspace.orders') }}</h3>
+                <p class="muted text-sm">{{ __('ui.order.sub') }}</p>
+            </div>
+        </a>
+        <div class="card">
+            <div class="card__body">
+                <span class="cat-card__icon"><x-icon name="rfq" :size="20" /></span>
+                <h3 style="margin-top: var(--space-3);">{{ __('ui.workspace.rfqs') }}</h3>
+                <p class="muted text-sm">{{ __('ui.quote.buyer_sub') }}</p>
+            </div>
+        </div>
     </div>
 </div>
 @endsection

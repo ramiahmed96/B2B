@@ -40,6 +40,18 @@
                 </div>
             </div>
         </div>
+        <div class="card__footer">
+            <div class="cluster cluster--between">
+                <span class="muted text-sm">{{ __('ui.quote.eyebrow') }}</span>
+                <div class="cluster">
+                    <a class="btn btn--sm" href="{{ route('account.quotes') }}">{{ __('ui.quote.buyer_title') }}</a>
+                    <a class="btn btn--sm" href="{{ route('account.orders') }}">{{ __('ui.order.title') }}</a>
+                    @if (auth()->user()->canSell())
+                        <a class="btn btn--sm" href="{{ route('selling.quotes') }}">{{ __('ui.quote.supplier_title') }}</a>
+                    @endif
+                </div>
+            </div>
+        </div>
         @unless (auth()->user()->hasVerifiedEmail())
             <div class="card__footer">
                 <form method="POST" action="{{ route('verification.send') }}" class="cluster cluster--between" style="gap: var(--space-3);">

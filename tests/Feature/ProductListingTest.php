@@ -119,13 +119,18 @@ class ProductListingTest extends TestCase
             ->assertSee('Request quote');
     }
 
-    public function test_the_rfq_page_states_that_the_flow_is_not_built_yet(): void
+    public function test_the_rfq_page_asks_a_signed_in_buyer_for_the_details(): void
     {
         $product = Product::query()->published()->firstOrFail();
 
-        $this->get(route('rfq.create', $product))
+        $this->get(route('rfq.create', $product))->assertRedirect(route('login'));
+
+        $buyer = \App\Models\User::query()->where('email', 'buyer@b2b.test')->firstOrFail();
+
+        $this->actingAs($buyer)
+            ->get(route('rfq.create', $product))
             ->assertOk()
-            ->assertSee('The RFQ flow is not built yet')
-            ->assertSee($product->name);
+            ->assertSee($product->name)
+            ->assertSee(__('ui.quote.send'));
     }
 }

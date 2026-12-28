@@ -62,6 +62,28 @@ class Pricing
         ];
     }
 
+    /**
+     * A supplier quote turned into the money a buyer would pay: the supplier
+     * subtotal first, then the platform fee and the tax on top of it.
+     *
+     * @return array{quantity: int, unit: float, subtotal: float, fee: float, tax: float, total: float}
+     */
+    public static function orderTotals(float $unitPrice, int $quantity): array
+    {
+        $quantity = max(1, $quantity);
+        $subtotal = round($unitPrice * $quantity, 2);
+        $split = self::breakdown($subtotal);
+
+        return [
+            'quantity' => $quantity,
+            'unit' => round($unitPrice, 2),
+            'subtotal' => $subtotal,
+            'fee' => $split['fee'],
+            'tax' => $split['tax'],
+            'total' => $split['total'],
+        ];
+    }
+
     public static function percentLabel(float $percent): string
     {
         $label = rtrim(rtrim(number_format($percent, 2, '.', ','), '0'), '.');

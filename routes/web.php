@@ -27,8 +27,18 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/media/product/{product}.svg', ProductImageController::class)->name('product.image');
-Route::get('/rfq/{product}', fn (\App\Models\Product $product) => view('public.rfq.show', ['product' => $product]))
-    ->name('rfq.create');
+// The quote spine: a buyer asks, the supplier answers, the buyer accepts.
+// All of it needs an account, so a guest is sent to sign in first.
+Route::middleware(['auth', 'verified', 'capability:buy'])->group(function () {
+    Route::get('/rfq/{product:slug}', \App\Livewire\Public\Quotes\RequestQuote::class)->name('rfq.create');
+    Route::get('/account/quotes', \App\Livewire\Public\Quotes\BuyerIndex::class)->name('account.quotes');
+    Route::get('/account/orders', \App\Livewire\Public\Orders\Index::class)->name('account.orders');
+    Route::get('/account/orders/{order}', \App\Livewire\Public\Orders\Show::class)->name('account.orders.show');
+});
+
+Route::middleware(['auth', 'verified', 'capability:sell'])->group(function () {
+    Route::get('/selling/quotes', \App\Livewire\Public\Quotes\SupplierIndex::class)->name('selling.quotes');
+});
 Route::post('/country/{code}', [CountryController::class, 'switch'])->name('country.switch');
 Route::post('/country', [CountryController::class, 'select'])->name('country.select');
 Route::post('/currency', [\App\Http\Controllers\CurrencyController::class, 'select'])->name('currency.select');

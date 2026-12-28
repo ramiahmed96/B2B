@@ -15,7 +15,7 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, HasRoles, Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'country_id', 'phone', 'locale', 'is_active', 'account_type',
+        'name', 'email', 'password', 'country_id', 'supplier_id', 'phone', 'locale', 'is_active', 'account_type',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -33,6 +33,19 @@ class User extends Authenticatable implements MustVerifyEmail
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
+    }
+
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
+    }
+
+    /**
+     * True when this account answers requests for the given supplier.
+     */
+    public function sellsFor(?Supplier $supplier): bool
+    {
+        return $supplier !== null && $this->supplier_id === $supplier->id;
     }
 
     /**

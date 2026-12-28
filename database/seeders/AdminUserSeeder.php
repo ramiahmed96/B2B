@@ -56,6 +56,11 @@ class AdminUserSeeder extends Seeder
         );
 
         $trader->syncRoles(['buyer', 'vendor']);
-        $trader->forceFill(['account_type' => 'both'])->save();
+        // Hana trades as Alexandria Cotton Mills, so the requests that arrive for
+        // that supplier's listings land in her selling inbox.
+        $trader->forceFill([
+            'account_type' => 'both',
+            'supplier_id' => \App\Models\Supplier::query()->where('slug', 'alexandria-cotton-mills')->value('id'),
+        ])->save();
     }
 }

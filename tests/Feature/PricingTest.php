@@ -48,7 +48,8 @@ class PricingTest extends TestCase
     {
         $product = Product::query()->firstOrFail();
 
-        $this->get(route('rfq.create', $product))
+        $this->actingAs(User::query()->where('email', 'buyer@b2b.test')->firstOrFail())
+            ->get(route('rfq.create', $product))
             ->assertOk()
             ->assertSee('2.5%')
             ->assertSee('14%');
@@ -112,11 +113,12 @@ class PricingTest extends TestCase
     {
         $product = \App\Models\Product::query()->firstOrFail();
 
-        $this->get(route('rfq.create', $product))
+        $this->actingAs(User::query()->where('email', 'buyer@b2b.test')->firstOrFail())
+            ->get(route('rfq.create', $product))
             ->assertOk()
             ->assertSee(__('ui.rfq.estimate'))
             ->assertSee(__('ui.rfq.total'))
-            ->assertSee(\App\Support\Money::format(Pricing::quote($product)['total']));
+            ->assertSee(\App\Support\Money::format(Pricing::orderTotals((float) $product->price_min, (int) $product->moq)['total']));
     }
 
     public function test_a_guest_cannot_open_the_fees_screen(): void
