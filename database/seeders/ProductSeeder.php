@@ -250,6 +250,8 @@ class ProductSeeder extends Seeder
             'copper-and-brass' => 'copper-brass.jpg',
             'glass-containers' => 'glass-containers.jpg',
             'pumps-and-valves' => 'pumps-valves.jpg',
+            'strawberries' => 'strawberries.jpg',
+            'basketry' => 'basketry.jpg',
         ];
 
         $suppliers = Supplier::all();
