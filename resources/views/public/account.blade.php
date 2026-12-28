@@ -2,44 +2,53 @@
 @section('title', 'Your account')
 
 @section('content')
-<div class="container page" style="max-width: 720px;">
-    <h1>Your account</h1>
-    <div class="card" style="margin-top: var(--space-4);">
-        <div class="card__body">
-            <dl class="stack text-sm" style="margin:0;">
-                <div class="cluster cluster--between">
-                    <dt class="muted">Name</dt><dd class="strong" style="margin:0;">{{ auth()->user()->name }}</dd>
-                </div>
-                <div class="cluster cluster--between">
-                    <dt class="muted">Email</dt>
-                    <dd style="margin:0;">
-                        {{ auth()->user()->email }}
-                        @if (auth()->user()->hasVerifiedEmail())
-                            <x-badge status="verified" label="Verified" />
-                        @else
-                            <x-badge status="pending" label="Unverified" />
-                        @endif
-                    </dd>
-                </div>
-                <div class="cluster cluster--between">
-                    <dt class="muted">Trading country</dt><dd style="margin:0;">{{ auth()->user()->country?->label() ?? 'not set' }}</dd>
-                </div>
-                <div class="cluster cluster--between">
-                    <dt class="muted">Roles</dt>
-                    <dd style="margin:0;">{{ auth()->user()->getRoleNames()->implode(', ') ?: 'buyer' }}</dd>
-                </div>
-            </dl>
-        </div>
-    </div>
+<div class="container container--narrow section">
+    <span class="eyebrow">Your workspace</span>
+    <h1 style="margin-top: var(--space-2);">Account</h1>
+    <p class="muted">Details your trading partners will see once business profiles land in Phase 2.</p>
 
-    @unless (auth()->user()->hasVerifiedEmail())
-        <div class="flash flash--info" style="margin-top: var(--space-4);">
-            Confirm your email to unlock RFQs, quotes and orders.
-            <form method="POST" action="{{ route('verification.send') }}" style="margin-top: var(--space-2);">
-                @csrf
-                <button class="btn btn--sm" type="submit">Send the link again</button>
-            </form>
+    <div class="card" style="margin-top: var(--space-5);">
+        <div class="card__header">
+            <h2>{{ auth()->user()->name }}</h2>
+            @if (auth()->user()->hasVerifiedEmail())
+                <x-badge status="verified" label="Email verified" />
+            @else
+                <x-badge status="pending" label="Email unverified" />
+            @endif
         </div>
-    @endunless
+        <div class="card__body">
+            <div class="stack" style="margin:0;">
+                <div class="cluster cluster--between">
+                    <span class="muted text-sm">Email</span>
+                    <span class="strong">{{ auth()->user()->email }}</span>
+                </div>
+                <div class="cluster cluster--between">
+                    <span class="muted text-sm">Phone</span>
+                    <span>{{ auth()->user()->phone ?: 'not set' }}</span>
+                </div>
+                <div class="cluster cluster--between">
+                    <span class="muted text-sm">Trading country</span>
+                    <span>{{ auth()->user()->country?->label() ?? 'not set' }}</span>
+                </div>
+                <div class="cluster cluster--between">
+                    <span class="muted text-sm">Roles</span>
+                    <span class="cluster" style="gap: var(--space-1);">
+                        @foreach (auth()->user()->getRoleNames() as $role)
+                            <x-badge status="draft" :label="$role" />
+                        @endforeach
+                    </span>
+                </div>
+            </div>
+        </div>
+        @unless (auth()->user()->hasVerifiedEmail())
+            <div class="card__footer">
+                <form method="POST" action="{{ route('verification.send') }}" class="cluster cluster--between" style="gap: var(--space-3);">
+                    @csrf
+                    <span class="text-sm muted">Confirm your email to unlock quotes and orders.</span>
+                    <button class="btn btn--sm" type="submit">Resend the link</button>
+                </form>
+            </div>
+        @endunless
+    </div>
 </div>
 @endsection

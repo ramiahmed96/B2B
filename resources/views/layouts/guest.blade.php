@@ -8,28 +8,59 @@
     @livewireStyles
 </head>
 <body>
-    <div class="container" style="max-width: 460px; padding-top: var(--space-8); padding-bottom: var(--space-8);">
-        <div class="cluster" style="justify-content: center; margin-bottom: var(--space-5);">
-            <a class="brand" href="{{ route('home') }}">
-                <span class="brand__mark" aria-hidden="true">B2B</span>
-                <span>{{ config('b2b.brand.name') }}</span>
-            </a>
-        </div>
+    <div class="auth">
+        <aside class="auth__aside">
+            <div class="hero__art" style="opacity:.5;">
+                <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="authGlow" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#12795A" stop-opacity=".9"/>
+                            <stop offset="100%" stop-color="#D98A2B" stop-opacity=".25"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="620" cy="180" r="240" fill="url(#authGlow)" opacity=".35"/>
+                    <circle cx="620" cy="180" r="180" fill="none" stroke="#7FBFA5" stroke-opacity=".35"/>
+                    <circle cx="620" cy="180" r="120" fill="none" stroke="#7FBFA5" stroke-opacity=".25"/>
+                    <path d="M60 760 C 240 640, 380 700, 520 560 S 720 380, 780 260" fill="none" stroke="#D98A2B" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 9"/>
+                    <circle cx="60" cy="760" r="5" fill="#D98A2B"/>
+                    <circle cx="520" cy="560" r="4" fill="#9FD9C2"/>
+                    <circle cx="780" cy="260" r="5" fill="#D98A2B"/>
+                </svg>
+            </div>
+            <div style="position:relative; z-index:2;">
+                <a class="brand" href="{{ route('home') }}" style="color:#fff; margin-bottom: var(--space-6);">
+                    <span class="brand__mark" aria-hidden="true">B2B</span>
+                    <span>{{ config('b2b.brand.name') }}</span>
+                </a>
+                <h2>Trade with suppliers you can actually check.</h2>
+                <p>Business profiles, product catalogues and quotations in one place, with Egypt as the default market.</p>
+                <ul class="auth__points">
+                    <li><x-icon name="globe" :size="18" /> 44 markets configured, country-aware access</li>
+                    <li><x-icon name="shield" :size="18" /> Verification states for every business profile</li>
+                    <li><x-icon name="file" :size="18" /> Quotes, orders and shipping papers on one record</li>
+                </ul>
+            </div>
+        </aside>
 
-        @if (session('status'))
-            <div class="flash flash--ok" role="status">{{ session('status') }}</div>
-        @endif
+        <div class="auth__main">
+            <div class="auth__card">
+                <a class="brand" href="{{ route('home') }}" style="margin-bottom: var(--space-6);">
+                    <span class="brand__mark" aria-hidden="true">B2B</span>
+                    <span>{{ config('b2b.brand.name') }}</span>
+                </a>
 
-        <div class="card">
-            <div class="card__body">
+                @if (session('status'))
+                    <div class="flash flash--ok" role="status">{{ session('status') }}</div>
+                @endif
+
                 {{ $slot ?? '' }}
                 @yield('content')
+
+                <p class="muted text-sm" style="margin-top: var(--space-5);">
+                    <a href="{{ route('home') }}">&larr; Back to the marketplace</a>
+                </p>
             </div>
         </div>
-
-        <p class="muted text-sm" style="text-align:center; margin-top: var(--space-4);">
-            <a href="{{ route('home') }}">Back to the marketplace</a>
-        </p>
     </div>
     <script src="{{ asset('js/app.js') }}" defer></script>
     @livewireScripts

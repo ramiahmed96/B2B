@@ -1,17 +1,20 @@
 <div class="stack">
     @error('country') <div class="flash flash--error">{{ $message }}</div> @enderror
 
+    <div class="page-head">
+        <div>
+            <h2>Countries and access</h2>
+            <p>The default country decides what visitors see first. The three access flags decide what each market can do.</p>
+        </div>
+        <span class="badge badge--plain">{{ $countries->total() }} markets</span>
+    </div>
+
     <div class="card">
-        <div class="card__body">
-            <div class="cluster cluster--between">
-                <label class="field" style="margin:0; min-width: 260px;">
-                    <span class="label">Find a country</span>
-                    <input class="input" type="search" wire:model.live.debounce.300ms="search" placeholder="Egypt, EG, Saudi...">
-                </label>
-                <p class="muted text-sm" style="margin:0;">
-                    The default country decides what visitors see first. Access flags gate registration, buying and selling per country.
-                </p>
-            </div>
+        <div class="card__body" style="padding: var(--space-4);">
+            <label class="field" style="margin:0; max-width: 360px;">
+                <span class="label">Find a country</span>
+                <input class="input" type="search" wire:model.live.debounce.300ms="search" placeholder="Egypt, EG, Saudi...">
+            </label>
         </div>
     </div>
 
@@ -34,9 +37,9 @@
                             <td>
                                 <div class="cluster" style="gap: var(--space-2);">
                                     <span class="badge badge--plain code-chip">{{ $country->code }}</span>
-                                    <span class="strong">{{ $country->label() }}</span>
+                                    <span class="cell-main">{{ $country->label() }}</span>
                                 </div>
-                                <div class="muted text-sm">
+                                <div class="cell-sub">
                                     <span dir="auto">{{ $country->native_name }}</span> &middot; {{ $country->currency_code }}
                                 </div>
                             </td>
@@ -58,18 +61,28 @@
                                 </td>
                             @endforeach
                             <td class="actions">
-                                <button type="button" class="btn btn--sm" wire:click="toggleActive({{ $country->id }})">
-                                    {{ $country->is_active ? 'Switch off' : 'Switch on' }}
-                                </button>
-                                @unless ($country->is_default)
-                                    <button type="button" class="btn btn--sm btn--primary" wire:click="makeDefault({{ $country->id }})">
-                                        Make default
+                                <div class="cluster" style="justify-content:flex-end; gap: var(--space-1);">
+                                    <button type="button" class="btn btn--sm" wire:click="toggleActive({{ $country->id }})">
+                                        {{ $country->is_active ? 'Switch off' : 'Switch on' }}
                                     </button>
-                                @endunless
+                                    @unless ($country->is_default)
+                                        <button type="button" class="btn btn--sm btn--primary" wire:click="makeDefault({{ $country->id }})">
+                                            Make default
+                                        </button>
+                                    @endunless
+                                </div>
                             </td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="empty">No countries match that search.</td></tr>
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty">
+                                    <span class="empty__icon"><x-icon name="globe" :size="20" /></span>
+                                    <strong>No country matches "{{ $search }}"</strong>
+                                    <p>Clear the search to see every configured market again.</p>
+                                </div>
+                            </td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>

@@ -1,10 +1,12 @@
 @extends('layouts.guest')
 @section('title', 'Create account')
 
-<h1>Create account</h1>
-<p class="muted text-sm">Browse freely. Confirm your email to start buying or selling.</p>
+@section('content')
+<span class="eyebrow">Join the marketplace</span>
+<h1 style="margin-top: var(--space-2);">Create account</h1>
+<p class="muted text-sm">Browsing is free. Confirm your email to start buying or selling.</p>
 
-<form method="POST" action="{{ route('register') }}">
+<form method="POST" action="{{ route('register') }}" style="margin-top: var(--space-5);">
     @csrf
 
     <label class="field">
@@ -52,9 +54,10 @@
         <input class="input" type="password" name="password_confirmation" required autocomplete="new-password">
     </label>
 
-    <button type="submit" class="btn btn--primary" style="width:100%;">Create account</button>
+    <button type="submit" class="btn btn--primary btn--block btn--lg">Create account</button>
 </form>
 
 <p class="text-sm muted" style="margin-top: var(--space-4);">
     Already registered? <a href="{{ route('login') }}">Sign in</a>
 </p>
+@endsection

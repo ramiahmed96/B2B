@@ -69,6 +69,26 @@ class Category extends Model
         return $byParent->get('', collect())->map(fn (self $root) => $attach($root))->values();
     }
 
+    /**
+     * Authored icon name for this trade line (see resources/views/components/icon.blade.php).
+     */
+    public function iconName(): string
+    {
+        return match (true) {
+            str_contains($this->slug, 'produce') => 'leaf',
+            str_contains($this->slug, 'food') => 'jar',
+            str_contains($this->slug, 'textile'), str_contains($this->slug, 'garment') => 'spool',
+            str_contains($this->slug, 'building') => 'bricks',
+            str_contains($this->slug, 'chemical') => 'flask',
+            str_contains($this->slug, 'handicraft') => 'vase',
+            str_contains($this->slug, 'machinery') => 'gear',
+            str_contains($this->slug, 'packaging') => 'box',
+            str_contains($this->slug, 'leather'), str_contains($this->slug, 'footwear') => 'shoe',
+            str_contains($this->slug, 'cosmetic') => 'bottle',
+            default => 'layers',
+        };
+    }
+
     public function depth(): int
     {
         $depth = 0;

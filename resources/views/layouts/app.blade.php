@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('b2b.brand.name'))</title>
-    <meta name="description" content="@yield('meta_description', 'Source and sell across borders: verified suppliers, RFQs, quotes and shipment tracking.')">
+    <meta name="description" content="@yield('meta_description', 'Source and sell across borders: verified suppliers, RFQs, quotes, orders and shipping milestones.')">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @livewireStyles
 </head>
@@ -17,9 +17,10 @@
             </a>
             <nav class="nav" aria-label="Main">
                 <a href="{{ route('home') }}#categories">Categories</a>
+                <a href="{{ route('home') }}#how-it-works">How it works</a>
                 @auth
                     @if (auth()->user()->isStaff())
-                        <a href="{{ route('admin.dashboard') }}">Admin</a>
+                        <a href="{{ route('admin.dashboard') }}">Control room</a>
                     @endif
                     <a href="{{ route('account') }}">Account</a>
                     <form method="POST" action="{{ route('logout') }}">
@@ -44,10 +45,18 @@
         @yield('content')
     </main>
 
-    <footer class="container page" style="border-top: 1px solid var(--line); margin-top: var(--space-8);">
-        <div class="cluster cluster--between">
-            <p class="muted text-sm" style="margin:0;">{{ config('b2b.brand.name') }} &middot; {{ config('b2b.brand.tagline') }}</p>
-            <p class="muted text-sm" style="margin:0;">Trading country: {{ $currentCountry?->label() ?? 'not set' }}</p>
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div class="cluster" style="gap: var(--space-3);">
+                <span class="brand__mark" aria-hidden="true">B2B</span>
+                <div>
+                    <strong style="color:#fff; display:block; font-size:0.95rem;">{{ config('b2b.brand.name') }}</strong>
+                    <span class="text-sm">{{ config('b2b.brand.tagline') }}</span>
+                </div>
+            </div>
+            <div class="text-sm">
+                Trading country: <strong style="color:#fff;">{{ $currentCountry?->label() ?? 'not set' }}</strong>
+            </div>
         </div>
     </footer>
 

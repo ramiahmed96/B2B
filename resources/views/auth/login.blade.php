@@ -1,10 +1,12 @@
 @extends('layouts.guest')
 @section('title', 'Sign in')
 
-<h1>Sign in</h1>
-<p class="muted text-sm">Welcome back. Use the email you registered with.</p>
+@section('content')
+<span class="eyebrow">Welcome back</span>
+<h1 style="margin-top: var(--space-2);">Sign in</h1>
+<p class="muted text-sm">Use the email you registered with.</p>
 
-<form method="POST" action="{{ route('login') }}">
+<form method="POST" action="{{ route('login') }}" style="margin-top: var(--space-5);">
     @csrf
     <label class="field">
         <span class="label">Email</span>
@@ -23,9 +25,10 @@
         <span>Keep me signed in</span>
     </label>
 
-    <button type="submit" class="btn btn--primary" style="width:100%;">Sign in</button>
+    <button type="submit" class="btn btn--primary btn--block btn--lg">Sign in</button>
 </form>
 
 <p class="text-sm muted" style="margin-top: var(--space-4);">
     New here? <a href="{{ route('register') }}">Create an account</a>
 </p>
+@endsection
