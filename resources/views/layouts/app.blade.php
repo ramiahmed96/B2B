@@ -41,6 +41,16 @@
                     </div>
                 </details>
                 <a href="{{ route('home') }}#how-it-works">{{ __('ui.nav.how') }}</a>
+                <form class="country-switch" method="POST" action="{{ route('country.select') }}">
+                    @csrf
+                    <label class="sr-only" for="trading-country">{{ __('ui.account.country') }}</label>
+                    <select id="trading-country" name="code" class="select" onchange="this.form.submit()"
+                            title="{{ __('ui.account.country') }}">
+                        @foreach (($navCountries ?? collect()) as $country)
+                            <option value="{{ $country->code }}" @selected($currentCountry?->code === $country->code)>{{ $country->label() }}</option>
+                        @endforeach
+                    </select>
+                </form>
                 <div class="locale-switch" role="group" aria-label="{{ __('ui.locale.label') }}">
                     @foreach (config('b2b.locales') as $code => $meta)
                         <form method="POST" action="{{ route('locale.switch', $code) }}">

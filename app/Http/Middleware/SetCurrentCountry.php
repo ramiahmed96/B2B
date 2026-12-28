@@ -30,6 +30,7 @@ class SetCurrentCountry
 
         View::share('currentCountry', $country);
         View::share('navCategories', Category::tree());
+        View::share('navCountries', \App\Models\Country::query()->active()->ordered()->get());
         View::share('activeCountries', Country::query()->active()->ordered()->get());
 
         return $next($request);

@@ -53,6 +53,23 @@ class Product extends Model
         return $query->where('status', 'published');
     }
 
+    /**
+     * Listings a buyer in the given country can actually receive: a destination
+     * row for that country, or one worldwide row. This is what the country
+     * control in the tab bar filters on.
+     */
+    public function scopeShipsTo(Builder $query, ?string $countryCode): Builder
+    {
+        if (blank($countryCode)) {
+            return $query;
+        }
+
+        return $query->whereHas('destinations', function (Builder $destination) use ($countryCode) {
+            $destination->whereNull('country_id')
+                ->orWhereHas('country', fn (Builder $country) => $country->where('code', strtoupper($countryCode)));
+        });
+    }
+
     public function scopeFeatured(Builder $query): Builder
     {
         return $query->where('is_featured', true);

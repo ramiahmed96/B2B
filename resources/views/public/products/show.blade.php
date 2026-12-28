@@ -69,8 +69,14 @@
                         </thead>
                         <tbody>
                             @foreach ($destinations as $destination)
-                                <tr>
-                                    <td>{{ $destination->label() }}</td>
+                                @php($here = $destination->isAnywhere() || ($currentCountry !== null && $destination->country_id === $currentCountry->id))
+                                <tr @if ($here) style="background: var(--sand-50);" @endif>
+                                    <td>
+                                        <span @if ($here) class="strong" @endif>{{ $destination->label() }}</span>
+                                        @if ($here)
+                                            <span class="badge badge--approved" style="margin-inline-start: var(--space-2);">{{ __('ui.show.ships_here') }}</span>
+                                        @endif
+                                    </td>
                                     <td>{{ $destination->leadLabel() }}</td>
                                 </tr>
                             @endforeach

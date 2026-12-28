@@ -27,4 +27,14 @@ class CountryController extends Controller
 
         return back()->with('status', 'Trading country set to '.$country->name.'.');
     }
+
+    /**
+     * Same switch, driven by the country control in the tab bar.
+     */
+    public function select(Request $request): RedirectResponse
+    {
+        $code = strtoupper((string) $request->input('code', ''));
+
+        return $this->switch($request, $code);
+    }
 }

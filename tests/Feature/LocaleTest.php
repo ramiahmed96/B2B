@@ -22,7 +22,7 @@ class LocaleTest extends TestCase
             ->get('/')
             ->assertOk()
             ->assertSee('dir="rtl"', false)
-            ->assertSee('اشترِ المنتجات المصرية', false);
+            ->assertSee('اشترِ من موردين موثّقين مباشرة.', false);
     }
 
     public function test_an_unsupported_browser_language_falls_back_to_english(): void
@@ -31,7 +31,7 @@ class LocaleTest extends TestCase
             ->get('/')
             ->assertOk()
             ->assertSee('dir="ltr"', false)
-            ->assertSee('Source Egyptian goods', false);
+            ->assertSee('Source goods direct from verified suppliers.', false);
     }
 
     public function test_a_stored_account_preference_wins_over_the_browser(): void

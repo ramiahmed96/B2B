@@ -31,8 +31,11 @@ class ProductController extends Controller
             }
         }
 
+        $tradingCountry = $request->session()->get('country_code') ?? Country::default()?->code;
+
         $products = Product::query()
             ->published()
+            ->shipsTo($tradingCountry)
             ->with(['category.parent', 'supplier.country'])
             ->when($filters['q'] !== '', function ($query) use ($filters) {
                 $term = '%'.$filters['q'].'%';
@@ -60,6 +63,7 @@ class ProductController extends Controller
             'countries' => Country::query()->active()->ordered()->get(),
             'filters' => $filters,
             'activeCategory' => $category,
+            'tradingCountry' => $tradingCountry,
         ]);
     }
 

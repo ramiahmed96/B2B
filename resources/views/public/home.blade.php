@@ -33,7 +33,7 @@
         <div style="max-width: 880px;">
             <span class="eyebrow eyebrow--light"><x-icon name="globe" :size="15" /> {{ __('ui.hero.eyebrow', ['country' => $currentCountry?->label() ?? 'Egypt', 'markets' => $countryCount, 'listings' => number_format($productCount)]) }}</span>
             <h1 class="display" style="margin-top: var(--space-4); max-width: 26ch;">{{ __('ui.hero.title') }}</h1>
-            <p class="lede">{{ __('ui.hero.lede') }}</p>
+            <p class="lede">{{ __('ui.hero.lede', ['country' => $currentCountry?->label() ?? 'Egypt']) }}</p>
         </div>
     </div>
 

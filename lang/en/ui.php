@@ -7,7 +7,7 @@ return [
         'supplier' => 'Supplier', 'origin' => 'Ships from', 'verified' => 'Verified supplier',
         'description' => 'About this listing', 'more' => 'More in this trade line', 'quote' => 'Request a quote',
         'quote_note' => 'The quote flow lands in a later phase; the request is honest about it.',
-        'lead' => ':days days', 'lead_time' => 'Lead time', 'back' => 'All listings',
+        'lead' => ':days days', 'ships_here' => 'Ships to you', 'lead_time' => 'Lead time', 'back' => 'All listings',
     ],
     'brand' => ['tagline' => 'Import and export, source to shipment.'],
     'nav' => [
@@ -18,8 +18,8 @@ return [
     'locale' => ['label' => 'Language'],
     'hero' => [
         'eyebrow' => ':country · :markets markets · :listings listings',
-        'title' => 'Source Egyptian goods, direct from verified suppliers.',
-        'lede' => 'Compare prices, minimum order quantities and lead times across the trade lines Egypt actually exports.',
+        'title' => 'Source goods direct from verified suppliers.',
+        'lede' => 'Compare prices, minimum order quantities and lead times across the trade lines :country actually exports.',
         'search_placeholder' => 'Search oranges, cotton yarn, olive oil...',
         'all_categories' => 'All categories', 'all_countries' => 'All countries', 'search' => 'Search',
         'stat_listings' => 'live listings', 'stat_suppliers' => 'suppliers',
@@ -31,7 +31,7 @@ return [
         'honest' => 'Every listing states price range, MOQ and lead time',
     ],
     'home' => [
-        'fresh' => 'Fresh listings', 'fresh_title' => 'From Egyptian suppliers, ready to quote',
+        'fresh' => 'Fresh listings', 'fresh_title' => 'Verified suppliers, ready to quote',
         'fresh_sub' => 'Prices are indicative per unit at the stated MOQ. Request a quote for a landed cost.',
         'all_listings' => 'All :count listings',
         'suppliers' => 'Suppliers', 'suppliers_title' => 'Verified businesses on the marketplace',
