@@ -255,6 +255,19 @@ class ProductSeeder extends Seeder
             'cotton-duvet-cover-200-tc' => null,
         ];
 
+        // One photo per listing where the trade line's photo did not fit, or
+        // where the trade line has none. Every file here was opened and checked
+        // against the listing itself.
+        $listingPhotos = [
+            'grey-clinker-bulk' => 'clinker-grey.jpg',
+            'fresh-garlic-peeled-cloves' => 'garlic-peeled-cloves.jpg',
+            'egyptian-lemons-class-i' => 'lemons-egyptian.jpg',
+            'spunta-potatoes-washed' => 'potatoes-spunta.jpg',
+            'water-based-wall-paint-20l' => 'paint-wall-20l.jpg',
+            'hotel-grade-towel-bundle' => 'towels-hotel-bundle.jpg',
+            'cotton-bath-towel-500-gsm' => 'towels-bath-500gsm.jpg',
+        ];
+
         // Suppliers are matched to their trade line, so a copper tray is listed by
         // a metalwork house and not by a cosmetics lab. The keys are top-level
         // category slugs; every child category inherits its parent's sector.
@@ -312,10 +325,13 @@ class ProductSeeder extends Seeder
                         'unit' => $unit,
                         'status' => 'published',
                         'is_featured' => $position === 0,
-                        'image_path' => array_key_exists(Str::slug($name), $photoExceptions)
-                            ? $photoExceptions[Str::slug($name)]
-                            : (isset($photos[$categorySlug]) && is_file(public_path('media/products/'.$photos[$categorySlug]))
-                                ? $photos[$categorySlug] : null),
+                        'image_path' => array_key_exists(Str::slug($name), $listingPhotos)
+                            ? (is_file(public_path('media/products/'.$listingPhotos[Str::slug($name)]))
+                                ? $listingPhotos[Str::slug($name)] : null)
+                            : (array_key_exists(Str::slug($name), $photoExceptions)
+                                ? $photoExceptions[Str::slug($name)]
+                                : (isset($photos[$categorySlug]) && is_file(public_path('media/products/'.$photos[$categorySlug]))
+                                    ? $photos[$categorySlug] : null)),
                         'lead_time_days' => 7 + (($index * 3) % 5) * 7,
                     ],
                 );

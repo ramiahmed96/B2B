@@ -77,3 +77,18 @@ so the record of what was licensed stays complete.
 | potatoes.jpg | Potato flowers, not potatoes |
 | pumps-valves.jpg | An industrial plant, not a valve or a pump |
 | woven-fabric.jpg | A swatch reference chart, not fabric |
+
+## Per-listing sourcing pass, batch 1 (December 2026)
+
+Each file below was opened and checked against the listing it is attached to.
+
+| File | Listing photo for | Source | Author | Licence |
+| --- | --- | --- | --- | --- |
+| clinker-grey.jpg | Clinker.jpg | [https://commons.wikimedia.org/wiki/File%3AClinker.jpg](https://commons.wikimedia.org/wiki/File%3AClinker.jpg) | Amit Kenny | CC BY-SA 4.0 |
+| garlic-peeled-cloves.jpg | Garlic bulbs in a bag.jpg | [https://commons.wikimedia.org/wiki/File%3AGarlic_bulbs_in_a_bag.jpg](https://commons.wikimedia.org/wiki/File%3AGarlic_bulbs_in_a_bag.jpg) | Judethedeus | CC0 |
+| lemons-egyptian.jpg | Lemon.jpg | [https://commons.wikimedia.org/wiki/File%3ALemon.jpg](https://commons.wikimedia.org/wiki/File%3ALemon.jpg) | André Karwath aka Aka | CC BY-SA 2.5 |
+| potatoes-spunta.jpg | Patates.jpg | [https://commons.wikimedia.org/wiki/File%3APatates.jpg](https://commons.wikimedia.org/wiki/File%3APatates.jpg) | Scott Bauer, USDA ARS | Public domain |
+| paint-wall-20l.jpg | Open Soy Paint Cans (10481725136).jpg | [https://commons.wikimedia.org/wiki/File%3AOpen_Soy_Paint_Cans_%2810481725136%29.jpg](https://commons.wikimedia.org/wiki/File%3AOpen_Soy_Paint_Cans_%2810481725136%29.jpg) | United Soybean Board | CC BY 2.0 |
+| pump-centrifugal.jpg | Reynolds Corliss Pump - Jacksonville Water System.jpg | [https://commons.wikimedia.org/wiki/File%3AReynolds_Corliss_Pump_-_Jacksonville_Water_System.jpg](https://commons.wikimedia.org/wiki/File%3AReynolds_Corliss_Pump_-_Jacksonville_Water_System.jpg) | Thomas Fehring | CC BY-SA 4.0 |
+| towels-hotel-bundle.jpg | Stacks-of-gym-towels-on-wood-bench.jpg | [https://commons.wikimedia.org/wiki/File%3AStacks-of-gym-towels-on-wood-bench.jpg](https://commons.wikimedia.org/wiki/File%3AStacks-of-gym-towels-on-wood-bench.jpg) | Brandon.wiggins | CC BY-SA 3.0 |
+| towels-bath-500gsm.jpg | Towels-2822910 960 720.jpg | [https://commons.wikimedia.org/wiki/File%3ATowels-2822910_960_720.jpg](https://commons.wikimedia.org/wiki/File%3ATowels-2822910_960_720.jpg) | Johan Jim | CC BY-SA 4.0 |
