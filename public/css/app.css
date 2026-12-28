@@ -635,3 +635,49 @@ small, .text-sm { font-size: 0.875rem; }
   .brand > span:last-child { display: none; }
   .product-card__title { font-size: 0.84rem; }
 }
+
+/* ---------- RTL ---------- */
+[dir="rtl"] body { font-family: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", "Tahoma", system-ui, sans-serif; line-height: 1.85; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4 { line-height: 1.4; letter-spacing: 0; }
+[dir="rtl"] .display { line-height: 1.25; letter-spacing: -0.01em; }
+[dir="rtl"] .eyebrow { letter-spacing: 0.04em; }
+[dir="rtl"] .nav { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .table th, [dir="rtl"] .table td { text-align: right; }
+[dir="rtl"] .table td.actions { text-align: left; }
+[dir="rtl"] .search-panel__field .icon { left: auto; right: 0.85rem; }
+[dir="rtl"] .search-panel .input { padding-left: 0.85rem; padding-right: 2.5rem; }
+[dir="rtl"] .select { background-position: left 0.8rem center; padding-right: 0.8rem; padding-left: 2.2rem; }
+[dir="rtl"] .product-card__flag { left: auto; right: var(--space-2); }
+[dir="rtl"] .megamenu__panel { left: auto; right: 0; }
+[dir="rtl"] .tree ul { padding-left: 0; padding-right: var(--space-6); border-left: 0; border-right: 1px dashed var(--line-strong); }
+[dir="rtl"] .shell__sidebar { border-right: 0; border-left: 1px solid #0F2A22; }
+[dir="rtl"] .shell__nav a { border-left: 0; border-right: 2px solid transparent; }
+[dir="rtl"] .shell__nav a.is-current { border-right-color: var(--accent-500); }
+[dir="rtl"] .access-row__bar i { margin-left: auto; }
+[dir="rtl"] .stat::after { inset: 0 0 0 auto; }
+[dir="rtl"] .toast { direction: rtl; }
+[dir="rtl"] .pagination { direction: rtl; }
+[dir="rtl"] .country-chip .code { direction: ltr; }
+[dir="rtl"] .product-card__supplier .country { direction: ltr; }
+[dir="rtl"] .hero__meta strong { direction: ltr; text-align: right; }
+[dir="rtl"] .btn .icon, [dir="rtl"] .cat-rail__item .icon { transform: scaleX(-1); }
+[dir="rtl"] .icon--noflip { transform: none; }
+/* The control room keeps its sidebar on the left in both directions, with the
+   content itself reading right to left. Mirroring the whole shell moved the
+   navigation off-canvas in testing. */
+[dir="rtl"] .shell { direction: ltr; }
+[dir="rtl"] .shell__sidebar, [dir="rtl"] .shell__main { direction: rtl; }
+@media (min-width: 900px) {
+  [dir="rtl"] .shell { background: linear-gradient(to right, var(--ink-800) 0 var(--sidebar), var(--sand-50) var(--sidebar)); }
+}
+
+/* Locale switcher */
+.locale-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: var(--sand-100); border-radius: 999px; }
+.locale-switch form { margin: 0; }
+.locale-switch__btn {
+  border: 0; background: transparent; cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 600;
+  color: var(--text-soft); padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+.locale-switch__btn:hover { background: rgba(0,0,0,0.05); }
+.locale-switch__btn.is-current { background: var(--white); color: var(--ink-800); box-shadow: var(--shadow-xs); }
+@media (max-width: 639px) { .locale-switch__btn { padding: 0.2rem 0.45rem; font-size: 0.74rem; } }

@@ -89,6 +89,19 @@ class Category extends Model
         };
     }
 
+    /**
+     * Locale-aware display name: Arabic when present and the locale is ar.
+     */
+    public function displayName(): string
+    {
+        return app()->getLocale() === 'ar' && filled($this->name_ar) ? $this->name_ar : $this->name;
+    }
+
+    public function displayDescription(): ?string
+    {
+        return app()->getLocale() === 'ar' && filled($this->description_ar) ? $this->description_ar : $this->description;
+    }
+
     public function depth(): int
     {
         $depth = 0;

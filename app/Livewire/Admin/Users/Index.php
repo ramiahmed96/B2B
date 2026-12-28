@@ -5,14 +5,12 @@ namespace App\Livewire\Admin\Users;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Spatie\Permission\Models\Role;
 
 #[Layout('layouts.admin')]
-#[Title('Accounts and roles')]
 class Index extends Component
 {
     use WithPagination;
@@ -56,6 +54,6 @@ class Index extends Component
                 ->latest()
                 ->paginate(15),
             'roles' => Role::query()->orderBy('name')->pluck('name'),
-        ]);
+        ])->title(__('ui.admin.users'));
     }
 }

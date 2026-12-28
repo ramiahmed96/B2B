@@ -31,9 +31,9 @@
 
     <div class="container hero__inner" style="grid-template-columns: 1fr;">
         <div style="max-width: 880px;">
-            <span class="eyebrow eyebrow--light"><x-icon name="globe" :size="15" /> {{ $currentCountry?->label() ?? 'Egypt' }} &middot; {{ $countryCount }} markets &middot; {{ number_format($productCount) }} listings</span>
-            <h1 class="display" style="margin-top: var(--space-4); max-width: 26ch;">Source Egyptian goods, direct from verified suppliers.</h1>
-            <p class="lede">Compare prices, minimum order quantities and lead times across the trade lines Egypt actually exports.</p>
+            <span class="eyebrow eyebrow--light"><x-icon name="globe" :size="15" /> {{ __('ui.hero.eyebrow', ['country' => $currentCountry?->label() ?? 'Egypt', 'markets' => $countryCount, 'listings' => number_format($productCount)]) }}</span>
+            <h1 class="display" style="margin-top: var(--space-4); max-width: 26ch;">{{ __('ui.hero.title') }}</h1>
+            <p class="lede">{{ __('ui.hero.lede') }}</p>
         </div>
     </div>
 
@@ -42,35 +42,35 @@
             <label class="search-panel__field">
                 <span class="sr-only">Search products</span>
                 <x-icon name="search" :size="18" />
-                <input class="input" type="search" name="q" value="{{ request('q') }}" placeholder="Search oranges, cotton yarn, olive oil...">
+                <input class="input" type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('ui.hero.search_placeholder') }}">
             </label>
             <label>
                 <span class="sr-only">Category</span>
                 <select class="select" name="category">
-                    <option value="">All categories</option>
+                    <option value="">{{ __('ui.hero.all_categories') }}</option>
                     @foreach ($categories as $category)
-                        <option value="{{ $category->slug }}" @selected(request('category') === $category->slug)>{{ $category->name }}</option>
+                        <option value="{{ $category->slug }}" @selected(request('category') === $category->slug)>{{ $category->displayName() }}</option>
                     @endforeach
                 </select>
             </label>
             <label>
                 <span class="sr-only">Supplier country</span>
                 <select class="select" name="country">
-                    <option value="">All countries</option>
+                    <option value="">{{ __('ui.hero.all_countries') }}</option>
                     @foreach ($activeCountries as $country)
                         <option value="{{ $country->code }}" @selected(request('country') === $country->code)>{{ $country->name }}</option>
                     @endforeach
                 </select>
             </label>
             <button type="submit" class="btn btn--primary">
-                <x-icon name="search" :size="17" /> Search
+                <x-icon name="search" :size="17" /> {{ __('ui.hero.search') }}
             </button>
         </form>
         <div class="hero__meta" style="border-top: 0; margin-top: var(--space-4); padding-top: 0;">
-            <div><strong>{{ number_format($productCount) }}</strong><span>live listings</span></div>
-            <div><strong>{{ $supplierCount }}</strong><span>suppliers</span></div>
-            <div><strong>{{ $categories->count() }}</strong><span>trade lines</span></div>
-            <div><strong>{{ $countryCount }}</strong><span>markets</span></div>
+            <div><strong>{{ number_format($productCount) }}</strong><span>{{ __('ui.hero.stat_listings') }}</span></div>
+            <div><strong>{{ $supplierCount }}</strong><span>{{ __('ui.hero.stat_suppliers') }}</span></div>
+            <div><strong>{{ $categories->count() }}</strong><span>{{ __('ui.hero.stat_lines') }}</span></div>
+            <div><strong>{{ $countryCount }}</strong><span>{{ __('ui.hero.stat_markets') }}</span></div>
         </div>
     </div>
 </section>
@@ -80,7 +80,7 @@
         @foreach ($categories as $category)
             <a class="cat-rail__item" href="{{ route('products.index', ['category' => $category->slug]) }}">
                 <x-icon :name="$category->iconName()" :size="17" />
-                {{ $category->name }}
+                {{ $category->displayName() }}
             </a>
         @endforeach
     </div>
@@ -88,10 +88,10 @@
 
 <div class="trustbar">
     <div class="container trustbar__inner">
-        <div class="trustbar__item"><x-icon name="shield" :size="16" /> <strong>{{ $verifiedSupplierCount }}</strong> verified suppliers</div>
-        <div class="trustbar__item"><x-icon name="globe" :size="16" /> <strong>{{ $countryCount }}</strong> markets open</div>
-        <div class="trustbar__item"><x-icon name="box" :size="16" /> <strong>{{ number_format($productCount) }}</strong> live listings</div>
-        <div class="trustbar__item"><x-icon name="file" :size="16" /> Every listing states price range, MOQ and lead time</div>
+        <div class="trustbar__item"><x-icon name="shield" :size="16" /> {{ __('ui.trust.verified', ['count' => $verifiedSupplierCount]) }}</div>
+        <div class="trustbar__item"><x-icon name="globe" :size="16" /> {{ __('ui.trust.markets', ['count' => $countryCount]) }}</div>
+        <div class="trustbar__item"><x-icon name="box" :size="16" /> {{ __('ui.trust.listings', ['count' => number_format($productCount)]) }}</div>
+        <div class="trustbar__item"><x-icon name="file" :size="16" /> {{ __('ui.trust.honest') }}</div>
     </div>
 </div>
 
@@ -99,11 +99,11 @@
     <div class="container">
         <div class="section-head">
             <div>
-                <span class="eyebrow">Fresh listings</span>
-                <h2 style="margin-top: var(--space-2);">From Egyptian suppliers, ready to quote</h2>
-                <p class="muted">Prices are indicative per unit at the stated MOQ. Request a quote for a landed cost.</p>
+                <span class="eyebrow">{{ __('ui.home.fresh') }}</span>
+                <h2 style="margin-top: var(--space-2);">{{ __('ui.home.fresh_title') }}</h2>
+                <p class="muted">{{ __('ui.home.fresh_sub') }}</p>
             </div>
-            <a class="btn btn--sm" href="{{ route('products.index') }}">All {{ number_format($productCount) }} listings <x-icon name="arrow" :size="15" /></a>
+            <a class="btn btn--sm" href="{{ route('products.index') }}">{{ __('ui.home.all_listings', ['count' => number_format($productCount)]) }} <x-icon name="arrow" :size="15" /></a>
         </div>
 
         <div class="product-grid">
@@ -116,8 +116,8 @@
             <div class="card">
                 <div class="empty">
                     <span class="empty__icon"><x-icon name="box" :size="20" /></span>
-                    <strong>No listings published yet</strong>
-                    <p>Once suppliers add products they appear here, newest first.</p>
+                    <strong>{{ __('ui.home.empty_title') }}</strong>
+                    <p>{{ __('ui.home.empty_body') }}</p>
                 </div>
             </div>
         @endif
@@ -128,23 +128,23 @@
     <div class="container">
         <div class="section-head">
             <div>
-                <span class="eyebrow">Suppliers</span>
-                <h2 style="margin-top: var(--space-2);">Verified businesses on the marketplace</h2>
+                <span class="eyebrow">{{ __('ui.home.suppliers') }}</span>
+                <h2 style="margin-top: var(--space-2);">{{ __('ui.home.suppliers_title') }}</h2>
             </div>
-            <a class="btn btn--sm" href="{{ route('products.index') }}">Browse by supplier</a>
+            <a class="btn btn--sm" href="{{ route('products.index') }}">{{ __('ui.home.browse_supplier') }}</a>
         </div>
         <div class="supplier-strip">
             @foreach ($suppliers as $supplier)
                 <div class="supplier-card">
                     <span class="supplier-card__mark">{{ strtoupper(substr($supplier->name, 0, 2)) }}</span>
                     <div>
-                        <strong>{{ $supplier->name }}</strong>
-                        <span>{{ $supplier->city }}, {{ $supplier->country?->name }} &middot; {{ $supplier->products_count }} listings &middot; {{ $supplier->years_trading }} yrs</span>
+                        <strong>{{ $supplier->displayName() }}</strong>
+                        <span>{{ $supplier->displayCity() }}, {{ $supplier->country?->name }} &middot; {{ __('ui.supplier.listings', ['count' => $supplier->products_count]) }} &middot; {{ __('ui.supplier.years', ['count' => $supplier->years_trading]) }}</span>
                         <div style="margin-top: var(--space-2);">
                             @if ($supplier->is_verified)
-                                <x-badge status="verified" label="Verified" />
+                                <x-badge status="verified" :label="__('ui.supplier.verified')" />
                             @else
-                                <x-badge status="pending" label="Verification pending" />
+                                <x-badge status="pending" :label="__('ui.supplier.pending')" />
                             @endif
                         </div>
                     </div>
@@ -159,19 +159,19 @@
         <div class="trust">
             <div class="trust__item">
                 <x-icon name="globe" :size="20" />
-                <div><strong>Egypt-first, {{ $countryCount }} markets</strong><span>Country access decides who can register, buy and sell.</span></div>
+                <div><strong>{{ __('ui.trust_items.markets_title', ['count' => $countryCount]) }}</strong><span>{{ __('ui.trust_items.markets_body') }}</span></div>
             </div>
             <div class="trust__item">
                 <x-icon name="shield" :size="20" />
-                <div><strong>Verification built in</strong><span>Every business profile carries a verification state.</span></div>
+                <div><strong>{{ __('ui.trust_items.verify_title') }}</strong><span>{{ __('ui.trust_items.verify_body') }}</span></div>
             </div>
             <div class="trust__item">
                 <x-icon name="file" :size="20" />
-                <div><strong>One trade record</strong><span>Quote, order and shipping papers stay attached to the deal.</span></div>
+                <div><strong>{{ __('ui.trust_items.record_title') }}</strong><span>{{ __('ui.trust_items.record_body') }}</span></div>
             </div>
             <div class="trust__item">
                 <x-icon name="users" :size="20" />
-                <div><strong>Roles from day one</strong><span>Admins, moderators, vendors and buyers, each with their own reach.</span></div>
+                <div><strong>{{ __('ui.trust_items.roles_title') }}</strong><span>{{ __('ui.trust_items.roles_body') }}</span></div>
             </div>
         </div>
     </div>
@@ -181,23 +181,23 @@
     <div class="container">
         <div class="cluster cluster--between" style="margin-bottom: var(--space-4);">
             <div>
-                <span class="eyebrow">How it works</span>
-                <h2 style="margin-top: var(--space-2); font-size: 1.3rem;">Three steps from shortlist to shipment</h2>
+                <span class="eyebrow">{{ __('ui.home.how') }}</span>
+                <h2 style="margin-top: var(--space-2); font-size: 1.3rem;">{{ __('ui.home.how_title') }}</h2>
             </div>
-            <a class="text-sm" href="{{ route('products.index') }}">Start with a category &rarr;</a>
+            <a class="text-sm" href="{{ route('products.index') }}">{{ __('ui.home.start_category') }} &rarr;</a>
         </div>
         <div class="grid grid--3">
             <div class="step">
                 <span class="step__num">1</span>
-                <div><h3>Browse and shortlist</h3><p>Filter by trade line, market and MOQ, then keep the suppliers whose profile checks out.</p></div>
+                <div><h3>{{ __('ui.steps.one_title') }}</h3><p>{{ __('ui.steps.one_body') }}</p></div>
             </div>
             <div class="step">
                 <span class="step__num">2</span>
-                <div><h3>Request quotes</h3><p>Send one RFQ to several suppliers and compare price, MOQ and lead time side by side.</p></div>
+                <div><h3>{{ __('ui.steps.two_title') }}</h3><p>{{ __('ui.steps.two_body') }}</p></div>
             </div>
             <div class="step">
                 <span class="step__num">3</span>
-                <div><h3>Order and track</h3><p>Turn the awarded quote into an order and follow each shipping milestone with its paperwork.</p></div>
+                <div><h3>{{ __('ui.steps.three_title') }}</h3><p>{{ __('ui.steps.three_body') }}</p></div>
             </div>
         </div>
     </div>
@@ -206,7 +206,7 @@
 <section class="section--tight" style="padding-bottom: var(--space-8);">
     <div class="container grid grid--2">
         <div class="card">
-            <div class="card__header"><h2>Markets on the platform</h2></div>
+            <div class="card__header"><h2>{{ __('ui.home.markets') }}</h2></div>
             <div class="card__body">
                 <div class="country-strip">
                     @foreach ($activeCountries->take(14) as $country)
@@ -215,30 +215,30 @@
                         </span>
                     @endforeach
                     @if ($activeCountries->count() > 14)
-                        <span class="country-chip">+ {{ $activeCountries->count() - 14 }} more</span>
+                        <span class="country-chip">+ {{ $activeCountries->count() - 14 }} {{ __('ui.home.more', ['count' => $activeCountries->count() - 14]) }}</span>
                     @endif
                 </div>
             </div>
         </div>
         <div class="card">
             <div class="card__header">
-                <h2>What is live today</h2>
-                <span class="badge badge--info">Phase 1-2</span>
+                <h2>{{ __('ui.home.live') }}</h2>
+                <span class="badge badge--info">{{ __('ui.home.phase') }}</span>
             </div>
             <div class="card__body stack">
                 <div class="cluster" style="gap: var(--space-2);">
-                    <x-badge status="approved" label="Accounts, roles and permissions" />
-                    <x-badge status="approved" label="Countries and access rules" />
-                    <x-badge status="approved" label="Catalogue and listings" />
-                    <x-badge status="approved" label="Admin control room" />
+                    <x-badge status="approved" :label="__('ui.home.live_accounts')" />
+                    <x-badge status="approved" :label="__('ui.home.live_countries')" />
+                    <x-badge status="approved" :label="__('ui.home.live_catalogue')" />
+                    <x-badge status="approved" :label="__('ui.home.live_admin')" />
                 </div>
                 <div class="divider"></div>
-                <h3>Next on the roadmap</h3>
+                <h3>{{ __('ui.home.next') }}</h3>
                 <div class="cluster" style="gap: var(--space-2);">
-                    <x-badge status="pending" label="Full business profiles" />
-                    <x-badge status="pending" label="RFQs and quoting" />
-                    <x-badge status="pending" label="Orders and shipping" />
-                    <x-badge status="pending" label="Disputes and audit logs" />
+                    <x-badge status="pending" :label="__('ui.home.next_profiles')" />
+                    <x-badge status="pending" :label="__('ui.home.next_rfq')" />
+                    <x-badge status="pending" :label="__('ui.home.next_orders')" />
+                    <x-badge status="pending" :label="__('ui.home.next_disputes')" />
                 </div>
             </div>
         </div>

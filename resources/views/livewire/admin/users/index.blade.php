@@ -3,16 +3,16 @@
 
     <div class="page-head">
         <div>
-            <h2>Accounts and roles</h2>
-            <p>A role sets what an account can reach. Changing it here takes effect on the next request.</p>
+            <h2>{{ __('ui.admin.users') }}</h2>
+            <p>{{ __('ui.admin.users_sub') }}</p>
         </div>
-        <span class="badge badge--plain">{{ $users->total() }} accounts</span>
+        <span class="badge badge--plain">{{ __('ui.admin.accounts_count', ['count' => $users->total()]) }}</span>
     </div>
 
     <div class="card">
         <div class="card__body" style="padding: var(--space-4);">
             <label class="field" style="margin:0; max-width: 360px;">
-                <span class="label">Find an account</span>
+                <span class="label">{{ __('ui.admin.find_account') }}</span>
                 <input class="input" type="search" wire:model.live.debounce.300ms="search" placeholder="Name or email">
             </label>
         </div>
@@ -22,7 +22,7 @@
         <div class="table-wrap">
             <table class="table">
                 <thead>
-                    <tr><th>Account</th><th>Market</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+                    <tr><th>{{ __('ui.admin.account') }}</th><th>{{ __('ui.admin.market') }}</th><th>{{ __('ui.admin.email_verified') }}</th><th>{{ __('ui.admin.role') }}</th><th>{{ __('ui.admin.joined') }}</th></tr>
                 </thead>
                 <tbody>
                     @forelse ($users as $user)
@@ -51,8 +51,8 @@
                             <td colspan="5">
                                 <div class="empty">
                                     <span class="empty__icon"><x-icon name="users" :size="20" /></span>
-                                    <strong>No account matches "{{ $search }}"</strong>
-                                    <p>Try an email address, or clear the search.</p>
+                                    <strong>{{ __('ui.admin.no_user_match', ['term' => $search]) }}</strong>
+                                    <p>{{ __('ui.admin.no_user_body') }}</p>
                                 </div>
                             </td>
                         </tr>

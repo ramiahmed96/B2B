@@ -5,47 +5,47 @@
 <div class="container section">
     <div class="page-head">
         <div>
-            <span class="eyebrow">Listings</span>
-            <h1 style="margin-top: var(--space-2);">{{ $activeCategory?->name ?? 'All products' }}</h1>
+            <span class="eyebrow">{{ __('ui.listing.eyebrow') }}</span>
+            <h1 style="margin-top: var(--space-2);">{{ $activeCategory?->displayName() ?? __('ui.listing.all') }}</h1>
             <p class="muted">
                 @if ($activeCategory?->description)
-                    {{ $activeCategory->description }}
+                    {{ $activeCategory->displayDescription() }}
                 @else
-                    Browse every published listing across the trade lines, newest and featured first.
+                    {{ __('ui.listing.sub') }}
                 @endif
             </p>
         </div>
-        <span class="result-count">{{ number_format($products->total()) }} listings</span>
+        <span class="result-count">{{ __('ui.listing.count', ['count' => number_format($products->total())]) }}</span>
     </div>
 
     <form class="card" method="GET" action="{{ route('products.index') }}" style="margin-bottom: var(--space-5);">
         <div class="card__body">
             <div class="filter-bar">
                 <label class="field">
-                    <span class="label">Search</span>
-                    <input class="input" type="search" name="q" value="{{ $filters['q'] }}" placeholder="Product or supplier">
+                    <span class="label">{{ __('ui.listing.search') }}</span>
+                    <input class="input" type="search" name="q" value="{{ $filters['q'] }}" placeholder="{{ __('ui.listing.search_placeholder') }}">
                 </label>
                 <label class="field">
-                    <span class="label">Category</span>
+                    <span class="label">{{ __('ui.listing.category') }}</span>
                     <select class="select" name="category">
-                        <option value="">All categories</option>
+                        <option value="">{{ __('ui.hero.all_categories') }}</option>
                         @foreach ($categories as $category)
-                            <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->name }}</option>
+                            <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->displayName() }}</option>
                         @endforeach
                     </select>
                 </label>
                 <label class="field">
-                    <span class="label">Country</span>
+                    <span class="label">{{ __('ui.listing.country') }}</span>
                     <select class="select" name="country">
-                        <option value="">All countries</option>
+                        <option value="">{{ __('ui.hero.all_countries') }}</option>
                         @foreach ($countries as $country)
                             <option value="{{ $country->code }}" @selected($filters['country'] === $country->code)>{{ $country->name }}</option>
                         @endforeach
                     </select>
                 </label>
-                <button type="submit" class="btn btn--primary">Apply</button>
+                <button type="submit" class="btn btn--primary">{{ __('ui.listing.apply') }}</button>
                 @if ($filters['q'] !== '' || $filters['category'] !== '' || $filters['country'] !== '')
-                    <a class="btn btn--ghost" href="{{ route('products.index') }}">Reset</a>
+                    <a class="btn btn--ghost" href="{{ route('products.index') }}">{{ __('ui.listing.reset') }}</a>
                 @endif
             </div>
         </div>
@@ -55,9 +55,9 @@
         <div class="card">
             <div class="empty">
                 <span class="empty__icon"><x-icon name="search" :size="20" /></span>
-                <strong>No listings match those filters</strong>
-                <p>Try a broader category, a different market, or clear the search term.</p>
-                <a class="btn btn--sm" href="{{ route('products.index') }}" style="margin-top: var(--space-2);">Clear filters</a>
+                <strong>{{ __('ui.listing.empty_title') }}</strong>
+                <p>{{ __('ui.listing.empty_body') }}</p>
+                <a class="btn btn--sm" href="{{ route('products.index') }}" style="margin-top: var(--space-2);">{{ __('ui.listing.clear') }}</a>
             </div>
         </div>
     @else

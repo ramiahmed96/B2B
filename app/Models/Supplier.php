@@ -19,6 +19,16 @@ class Supplier extends Model
         return ['is_verified' => 'boolean'];
     }
 
+    public function displayName(): string
+    {
+        return app()->getLocale() === 'ar' && filled($this->name_ar) ? $this->name_ar : $this->name;
+    }
+
+    public function displayCity(): ?string
+    {
+        return app()->getLocale() === 'ar' && filled($this->city_ar) ? $this->city_ar : $this->city;
+    }
+
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('b2b.brand.name'))</title>
-    <meta name="description" content="@yield('meta_description', 'Source and sell across borders: verified suppliers, RFQs, quotes, orders and shipping milestones.')">
+    <meta name="description" content="@yield('meta_description', __('ui.hero.lede'))">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @livewireStyles
 </head>
@@ -15,20 +15,20 @@
                 <span class="brand__mark" aria-hidden="true">B2B</span>
                 <span>{{ config('b2b.brand.name') }}</span>
             </a>
-            <nav class="nav" aria-label="Main">
+            <nav class="nav" aria-label="{{ __('ui.nav.categories') }}">
                 <details class="megamenu">
-                    <summary class="megamenu__toggle">Categories <x-icon name="menu" :size="14" /></summary>
+                    <summary class="megamenu__toggle">{{ __('ui.nav.categories') }} <x-icon name="menu" :size="14" /></summary>
                     <div class="megamenu__panel">
                         <div class="megamenu__grid">
                             @foreach (($navCategories ?? collect()) as $navCategory)
                                 <div class="megamenu__col">
                                     <a class="megamenu__root" href="{{ route('products.index', ['category' => $navCategory->slug]) }}">
-                                        <x-icon :name="$navCategory->iconName()" :size="15" /> {{ $navCategory->name }}
+                                        <x-icon :name="$navCategory->iconName()" :size="15" /> {{ $navCategory->displayName() }}
                                     </a>
                                     @if ($navCategory->children->isNotEmpty())
                                         <ul>
                                             @foreach ($navCategory->children as $child)
-                                                <li><a href="{{ route('products.index', ['category' => $child->slug]) }}">{{ $child->name }}</a></li>
+                                                <li><a href="{{ route('products.index', ['category' => $child->slug]) }}">{{ $child->displayName() }}</a></li>
                                             @endforeach
                                         </ul>
                                     @endif
@@ -36,23 +36,32 @@
                             @endforeach
                         </div>
                         <div class="megamenu__foot">
-                            <a href="{{ route('products.index') }}">All listings <x-icon name="arrow" :size="14" /></a>
+                            <a href="{{ route('products.index') }}">{{ __('ui.nav.all_listings') }} <x-icon name="arrow" :size="14" /></a>
                         </div>
                     </div>
                 </details>
-                <a href="{{ route('home') }}#how-it-works">How it works</a>
+                <a href="{{ route('home') }}#how-it-works">{{ __('ui.nav.how') }}</a>
+                <div class="locale-switch" role="group" aria-label="{{ __('ui.locale.label') }}">
+                    @foreach (config('b2b.locales') as $code => $meta)
+                        <form method="POST" action="{{ route('locale.switch', $code) }}">
+                            @csrf
+                            <button type="submit" class="locale-switch__btn {{ app()->getLocale() === $code ? 'is-current' : '' }}"
+                                    lang="{{ $code }}" aria-pressed="{{ app()->getLocale() === $code ? 'true' : 'false' }}">{{ $meta['native'] }}</button>
+                        </form>
+                    @endforeach
+                </div>
                 @auth
                     @if (auth()->user()->isStaff())
-                        <a href="{{ route('admin.dashboard') }}">Control room</a>
+                        <a href="{{ route('admin.dashboard') }}">{{ __('ui.nav.control') }}</a>
                     @endif
-                    <a href="{{ route('account') }}">Account</a>
+                    <a href="{{ route('account') }}">{{ __('ui.nav.account') }}</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="btn btn--ghost btn--sm">Sign out</button>
+                        <button type="submit" class="btn btn--ghost btn--sm">{{ __('ui.nav.signout') }}</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}">Sign in</a>
-                    <a class="btn btn--primary btn--sm" href="{{ route('register') }}">Create account</a>
+                    <a href="{{ route('login') }}">{{ __('ui.nav.signin') }}</a>
+                    <a class="btn btn--primary btn--sm" href="{{ route('register') }}">{{ __('ui.nav.create') }}</a>
                 @endauth
             </nav>
         </div>
@@ -74,11 +83,11 @@
                 <span class="brand__mark" aria-hidden="true">B2B</span>
                 <div>
                     <strong style="color:#fff; display:block; font-size:0.95rem;">{{ config('b2b.brand.name') }}</strong>
-                    <span class="text-sm">{{ config('b2b.brand.tagline') }}</span>
+                    <span class="text-sm">{{ __('ui.brand.tagline') }}</span>
                 </div>
             </div>
             <div class="text-sm">
-                Trading country: <strong style="color:#fff;">{{ $currentCountry?->label() ?? 'not set' }}</strong>
+                {{ __('ui.account.country') }}: <strong style="color:#fff;">{{ $currentCountry?->label() ?? __('ui.account.not_set') }}</strong>
             </div>
         </div>
     </footer>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() === 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,12 +32,12 @@
                     <span class="brand__mark" aria-hidden="true">B2B</span>
                     <span>{{ config('b2b.brand.name') }}</span>
                 </a>
-                <h2>Trade with suppliers you can actually check.</h2>
-                <p>Business profiles, product catalogues and quotations in one place, with Egypt as the default market.</p>
+                <h2>{{ __('ui.auth.aside_title') }}</h2>
+                <p>{{ __('ui.auth.aside_body') }}</p>
                 <ul class="auth__points">
-                    <li><x-icon name="globe" :size="18" /> 44 markets configured, country-aware access</li>
-                    <li><x-icon name="shield" :size="18" /> Verification states for every business profile</li>
-                    <li><x-icon name="file" :size="18" /> Quotes, orders and shipping papers on one record</li>
+                    <li><x-icon name="globe" :size="18" /> {{ __('ui.auth.aside_one', ['count' => \App\Models\Country::query()->active()->count()]) }}</li>
+                    <li><x-icon name="shield" :size="18" /> {{ __('ui.auth.aside_two') }}</li>
+                    <li><x-icon name="file" :size="18" /> {{ __('ui.auth.aside_three') }}</li>
                 </ul>
             </div>
         </aside>
@@ -57,7 +57,7 @@
                 @yield('content')
 
                 <p class="muted text-sm" style="margin-top: var(--space-5);">
-                    <a href="{{ route('home') }}">&larr; Back to the marketplace</a>
+                    <a href="{{ route('home') }}">&larr; {{ __('ui.auth.back') }}</a>
                 </p>
             </div>
         </div>

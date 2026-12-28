@@ -32,6 +32,7 @@ class RegisteredUserController extends Controller
             'email' => ['required', 'string', 'lowercase', 'email', 'max:190', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:32'],
             'country_id' => ['required', 'integer', Rule::in($countries->pluck('id')->all())],
+            'account_type' => ['nullable', Rule::in(['buy', 'sell', 'both'])],
             'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
@@ -51,7 +52,14 @@ class RegisteredUserController extends Controller
             'locale' => app()->getLocale(),
         ] + ['password' => $data['password']]);
 
-        $user->assignRole('buyer');
+        $type = $data['account_type'] ?? 'both';
+
+        $user->forceFill(['account_type' => $type])->save();
+        $user->assignRole(match ($type) {
+            'buy' => ['buyer'],
+            'sell' => ['vendor'],
+            default => ['buyer', 'vendor'],
+        });
 
         event(new Registered($user));
         Auth::login($user);

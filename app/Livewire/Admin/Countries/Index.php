@@ -5,13 +5,11 @@ namespace App\Livewire\Admin\Countries;
 use App\Models\Country;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 #[Layout('layouts.admin')]
-#[Title('Countries and access')]
 class Index extends Component
 {
     use WithPagination;
@@ -79,6 +77,6 @@ class Index extends Component
                 ->orderByDesc('is_default')
                 ->orderBy('name')
                 ->paginate(20),
-        ]);
+        ])->title(__('ui.admin.countries'));
     }
 }

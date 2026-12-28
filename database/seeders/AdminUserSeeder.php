@@ -24,9 +24,9 @@ class AdminUserSeeder extends Seeder
             ],
         );
 
-        if (! $admin->hasRole('super-admin')) {
-            $admin->assignRole('super-admin');
-        }
+        // The admin also trades, so the seed shows one login holding buy and sell.
+        $admin->syncRoles(['super-admin', 'vendor', 'buyer']);
+        $admin->forceFill(['account_type' => 'both'])->save();
 
         $demo = User::firstOrCreate(
             ['email' => 'buyer@b2b.test'],
@@ -40,8 +40,22 @@ class AdminUserSeeder extends Seeder
             ],
         );
 
-        if (! $demo->hasRole('buyer')) {
-            $demo->assignRole('buyer');
-        }
+        $demo->syncRoles(['buyer']);
+        $demo->forceFill(['account_type' => 'buy'])->save();
+
+        $trader = User::firstOrCreate(
+            ['email' => 'trader@b2b.test'],
+            [
+                'name' => 'Hana Selim',
+                'password' => env('B2B_SEED_ADMIN_PASSWORD', 'password'),
+                'country_id' => Country::query()->where('code', 'EG')->value('id'),
+                'phone' => '+20 100 555 0199',
+                'locale' => 'en',
+                'email_verified_at' => now(),
+            ],
+        );
+
+        $trader->syncRoles(['buyer', 'vendor']);
+        $trader->forceFill(['account_type' => 'both'])->save();
     }
 }

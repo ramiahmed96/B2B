@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             SupplierSeeder::class,
             ProductSeeder::class,
+            ArabicContentSeeder::class,
         ]);
     }
 }

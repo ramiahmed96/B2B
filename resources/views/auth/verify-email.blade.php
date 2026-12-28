@@ -2,19 +2,19 @@
 @section('title', 'Confirm your email')
 
 @section('content')
-<span class="eyebrow">One more step</span>
-<h1 style="margin-top: var(--space-2);">Confirm your email</h1>
+<span class="eyebrow">{{ __('ui.auth.verify_eyebrow') }}</span>
+<h1 style="margin-top: var(--space-2);">{{ __('ui.auth.verify') }}</h1>
 <p class="muted text-sm">
-    We sent a confirmation link to <span class="strong">{{ auth()->user()->email }}</span>.
-    Open it to activate buying and selling. Browsing works already.
+    {{ __('ui.auth.verify_sub', ['email' => auth()->user()->email]) }}
+    
 </p>
 
 <form method="POST" action="{{ route('verification.send') }}" style="margin-top: var(--space-5);">
     @csrf
-    <button type="submit" class="btn btn--primary btn--block btn--lg">Send a new link</button>
+    <button type="submit" class="btn btn--primary btn--block btn--lg">{{ __('ui.auth.resend') }}</button>
 </form>
 
 <p class="text-sm muted" style="margin-top: var(--space-4);">
-    <a href="{{ route('home') }}">Continue browsing</a>
+    <a href="{{ route('home') }}">{{ __('ui.auth.continue') }}</a>
 </p>
 @endsection

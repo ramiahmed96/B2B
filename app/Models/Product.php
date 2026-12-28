@@ -46,6 +46,16 @@ class Product extends Model
         return $query->where('is_featured', true);
     }
 
+    public function displayName(): string
+    {
+        return app()->getLocale() === 'ar' && filled($this->name_ar) ? $this->name_ar : $this->name;
+    }
+
+    public function displayDescription(): ?string
+    {
+        return app()->getLocale() === 'ar' && filled($this->description_ar) ? $this->description_ar : $this->description;
+    }
+
     public function priceLabel(): string
     {
         $symbol = match ($this->currency) {

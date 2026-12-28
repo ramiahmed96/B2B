@@ -26,6 +26,7 @@ Route::get('/media/product/{product}.svg', ProductImageController::class)->name(
 Route::get('/rfq/{product}', fn (\App\Models\Product $product) => view('public.rfq.show', ['product' => $product]))
     ->name('rfq.create');
 Route::post('/country/{code}', [CountryController::class, 'switch'])->name('country.switch');
+Route::post('/locale/{locale}', [\App\Http\Controllers\LocaleController::class, 'switch'])->name('locale.switch');
 
 /*
 |--------------------------------------------------------------------------
@@ -51,6 +52,14 @@ Route::middleware('auth')->group(function () {
         ->name('verification.send');
 
     Route::get('/account', fn () => view('public.account'))->name('account');
+
+    Route::middleware('capability:buy')->group(function () {
+        Route::get('/buying', fn () => view('public.workspace.buying'))->name('workspace.buying');
+    });
+
+    Route::middleware('capability:sell')->group(function () {
+        Route::get('/selling', fn () => view('public.workspace.selling'))->name('workspace.selling');
+    });
 });
 
 /*

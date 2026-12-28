@@ -7,6 +7,12 @@ return [
     */
     'default_country' => env('B2B_DEFAULT_COUNTRY', 'EG'),
 
+    // Locales the marketplace ships with. Keys are ISO 639-1 codes.
+    'locales' => [
+        'en' => ['label' => 'English', 'native' => 'English', 'dir' => 'ltr'],
+        'ar' => ['label' => 'Arabic', 'native' => 'العربية', 'dir' => 'rtl'],
+    ],
+
     'brand' => [
         'name' => env('APP_NAME', 'B2B Marketplace'),
         'tagline' => 'Import and export, source to shipment.',

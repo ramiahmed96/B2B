@@ -7,11 +7,9 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.admin')]
-#[Title('Categories')]
 class Index extends Component
 {
     public bool $showForm = false;
@@ -137,6 +135,6 @@ class Index extends Component
         return view('livewire.admin.categories.index', [
             'tree' => Category::tree(),
             'parents' => Category::query()->active()->ordered()->get(),
-        ]);
+        ])->title(__('ui.admin.categories'));
     }
 }

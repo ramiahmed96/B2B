@@ -15,7 +15,7 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, HasRoles, Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'country_id', 'phone', 'locale', 'is_active',
+        'name', 'email', 'password', 'country_id', 'phone', 'locale', 'is_active', 'account_type',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -33,6 +33,28 @@ class User extends Authenticatable implements MustVerifyEmail
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
+    }
+
+    /**
+     * Capabilities are additive: one account can buy and sell at the same time.
+     */
+    public function canBuy(): bool
+    {
+        return $this->hasAnyRole(['buyer', 'admin', 'super-admin']);
+    }
+
+    public function canSell(): bool
+    {
+        return $this->hasAnyRole(['vendor', 'admin', 'super-admin']);
+    }
+
+    public function capabilityLabel(): string
+    {
+        return match (true) {
+            $this->canBuy() && $this->canSell() => 'both',
+            $this->canSell() => 'sell',
+            default => 'buy',
+        };
     }
 
     public function isAdmin(): bool
