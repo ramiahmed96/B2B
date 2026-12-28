@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Country;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -55,5 +56,19 @@ class AdminAccessTest extends TestCase
 
         $this->assertTrue($saudi->fresh()->is_default);
         $this->assertSame('SA', \App\Models\Country::default()?->code);
+    }
+
+    public function test_the_country_access_label_agrees_with_the_stored_flag(): void
+    {
+        $this->actingAs($this->admin())->get('/admin/countries')
+            ->assertOk()
+            ->assertSee(__('ui.admin.toggle_on'));
+
+        // Egypt is always the first row, so the flipped flag is on the page we read.
+        Country::query()->where('code', 'EG')->update(['allows_registration' => false]);
+
+        $this->actingAs($this->admin())->get('/admin/countries')
+            ->assertOk()
+            ->assertSee(__('ui.admin.toggle_off'));
     }
 }

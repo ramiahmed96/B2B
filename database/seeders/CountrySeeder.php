@@ -62,6 +62,11 @@ class CountrySeeder extends Seeder
             ['AU', 'Australia', 'Australia', '+61', 'AUD', '🇦🇺'],
         ];
 
+        // Access defaults for every market, decided once and covered by
+        // CountryAccessTest: a new market is open for registration and buying,
+        // and open for selling too. The real gate on selling is supplier
+        // verification, not the country flag, so the flag does not pretend to
+        // do that work. Egypt is the default market and is open on all three.
         foreach ($countries as $position => [$code, $name, $native, $dial, $currency, $flag]) {
             Country::updateOrCreate(
                 ['code' => $code],
