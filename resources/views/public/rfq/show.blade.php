@@ -28,7 +28,7 @@
                 </div>
             </div>
 
-            <x-cost-breakdown :product="$product" />
+            <x-quote-total :product="$product" />
 
             <div class="flash flash--info" style="margin-top: var(--space-5);">
                 <strong>{{ __('ui.rfq.not_built') }}</strong>

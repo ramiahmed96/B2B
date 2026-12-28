@@ -12,6 +12,7 @@ use App\Livewire\Admin\Commercial\Index as AdminCommercial;
 use App\Livewire\Admin\Categories\Index as AdminCategories;
 use App\Livewire\Admin\Countries\Index as AdminCountries;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
+use App\Livewire\Admin\Products\Index as AdminProducts;
 use App\Livewire\Admin\Users\Index as AdminUsers;
 use Illuminate\Support\Facades\Route;
 
@@ -82,6 +83,9 @@ Route::middleware(['auth', 'verified', 'role:super-admin|admin|moderator'])
         Route::get('/analytics', AdminAnalytics::class)
             ->middleware('role:super-admin|admin')
             ->name('analytics');
+        Route::get('/products', AdminProducts::class)
+            ->middleware('permission:products.moderate')
+            ->name('products');
         Route::get('/commercial', AdminCommercial::class)
             ->middleware('role:super-admin|admin')
             ->name('commercial');

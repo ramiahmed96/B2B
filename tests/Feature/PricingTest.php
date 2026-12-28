@@ -44,13 +44,14 @@ class PricingTest extends TestCase
             ->assertSee('14%');
     }
 
-    public function test_the_quote_page_shows_the_same_breakdown(): void
+    public function test_the_quote_page_carries_the_same_rates(): void
     {
         $product = Product::query()->firstOrFail();
 
         $this->get(route('rfq.create', $product))
             ->assertOk()
-            ->assertSee(__('ui.pricing.breakdown'));
+            ->assertSee('2.5%')
+            ->assertSee('14%');
     }
 
     public function test_an_admin_change_reaches_the_listing_page(): void
@@ -89,6 +90,33 @@ class PricingTest extends TestCase
             ->assertHasErrors('fee');
 
         $this->assertSame(2.5, Pricing::feePercent());
+    }
+
+    public function test_the_quote_total_multiplies_the_breakdown_by_the_minimum_order(): void
+    {
+        $product = \App\Models\Product::query()->firstOrFail();
+
+        $quote = Pricing::quote($product);
+        $unit = Pricing::breakdown((float) $product->price_min);
+        $quantity = (int) $product->moq;
+
+        $this->assertSame($quantity, $quote['quantity']);
+        $this->assertEqualsWithDelta(round($unit['base'] * $quantity, 2), $quote['base'], 0.01);
+        $this->assertEqualsWithDelta(round($unit['fee'] * $quantity, 2), $quote['fee'], 0.01);
+        $this->assertEqualsWithDelta(round($unit['tax'] * $quantity, 2), $quote['tax'], 0.01);
+        $this->assertEqualsWithDelta(round($unit['total'] * $quantity, 2), $quote['total'], 0.01);
+        $this->assertGreaterThan($quote['base'], $quote['total']);
+    }
+
+    public function test_the_quote_page_shows_the_order_total_not_only_the_unit_price(): void
+    {
+        $product = \App\Models\Product::query()->firstOrFail();
+
+        $this->get(route('rfq.create', $product))
+            ->assertOk()
+            ->assertSee(__('ui.rfq.estimate'))
+            ->assertSee(__('ui.rfq.total'))
+            ->assertSee(\App\Support\Money::format(Pricing::quote($product)['total']));
     }
 
     public function test_a_guest_cannot_open_the_fees_screen(): void

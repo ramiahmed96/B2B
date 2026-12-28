@@ -41,6 +41,27 @@ class Pricing
         ];
     }
 
+    /**
+     * The whole order at the listing's minimum order quantity: what the buyer
+     * pays the supplier, the platform fee and the tax, and the total.
+     *
+     * @return array{quantity: int, unit: float, base: float, fee: float, tax: float, total: float}
+     */
+    public static function quote(\App\Models\Product $product, ?int $quantity = null): array
+    {
+        $quantity = max(1, $quantity ?? (int) $product->moq);
+        $unit = self::breakdown((float) $product->price_min);
+
+        return [
+            'quantity' => $quantity,
+            'unit' => $unit['total'],
+            'base' => round($unit['base'] * $quantity, 2),
+            'fee' => round($unit['fee'] * $quantity, 2),
+            'tax' => round($unit['tax'] * $quantity, 2),
+            'total' => round($unit['total'] * $quantity, 2),
+        ];
+    }
+
     public static function percentLabel(float $percent): string
     {
         $label = rtrim(rtrim(number_format($percent, 2, '.', ','), '0'), '.');

@@ -722,3 +722,12 @@ small, .text-sm { font-size: 0.875rem; }
 .breakdown dd { margin: 0; font-weight: 620; color: var(--ink-800); }
 .breakdown__total { border-top: 1px solid var(--line); padding-top: var(--space-2); }
 .breakdown__total dd { font-weight: 700; }
+
+/* ---------- admin listing picker ---------- */
+.listing-cell { display: flex; align-items: center; gap: var(--space-3); }
+.country-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--space-1) var(--space-3); max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--space-3); margin-top: var(--space-2); background: var(--sand-100); }
+.country-picker__item { display: flex; align-items: center; gap: var(--space-2); font-size: 0.82rem; }
+
+/* ---------- pagination ---------- */
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.pagination .btn[aria-disabled="true"] { opacity: 0.45; }

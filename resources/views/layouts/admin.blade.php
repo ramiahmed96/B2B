@@ -35,6 +35,9 @@
                 <a href="{{ route('admin.currencies') }}" class="{{ request()->routeIs('admin.currencies') ? 'is-current' : '' }}">
                     <x-icon name="layers" :size="17" /> {{ __('ui.currency.admin') }}
                 </a>
+                <a href="{{ route('admin.products') }}" class="{{ request()->routeIs('admin.products') ? 'is-current' : '' }}">
+                    <x-icon name="box" :size="17" /> {{ __('ui.admin_listings.title') }}
+                </a>
                 <a href="{{ route('admin.categories') }}" class="{{ request()->routeIs('admin.categories') ? 'is-current' : '' }}">
                     <x-icon name="layers" :size="17" /> {{ __('ui.admin.categories') }}
                 </a>
@@ -71,6 +74,7 @@
                     <h1>{{ $title ?? match (request()->route()?->getName()) {
                         'admin.analytics' => __('ui.admin.analytics'),
                         'admin.commercial' => __('ui.pricing.admin'),
+                        'admin.products' => __('ui.admin_listings.title'),
                         'admin.countries' => __('ui.admin.countries'),
                         'admin.currencies' => __('ui.currency.admin'),
                         'admin.categories' => __('ui.admin.categories'),

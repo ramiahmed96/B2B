@@ -13,7 +13,7 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'slug', 'category_id', 'supplier_id', 'description',
+        'name', 'name_ar', 'slug', 'category_id', 'supplier_id', 'description', 'description_ar',
         'price_min', 'price_max', 'currency', 'moq', 'unit', 'status', 'is_featured',
         'image_path', 'lead_time_days',
     ];
@@ -101,7 +101,7 @@ class Product extends Model
      */
     public function imageUrl(): string
     {
-        if ($this->image_path !== null && is_file(public_path('media/products/'.$this->image_path))) {
+        if ($this->hasPhoto()) {
             return asset('media/products/'.$this->image_path);
         }
 
@@ -110,7 +110,7 @@ class Product extends Model
 
     public function hasPhoto(): bool
     {
-        return $this->image_path !== null && is_file(public_path('media/products/'.$this->image_path));
+        return $this->image_path !== null && \Illuminate\Support\Facades\Storage::disk('product_photos')->exists($this->image_path);
     }
 
     public function leadTimeLabel(): ?string

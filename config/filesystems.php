@@ -38,6 +38,13 @@ return [
             'report' => false,
         ],
 
+        'product_photos' => [
+            'driver' => 'local',
+            'root' => public_path('media/products'),
+            'url' => '/media/products',
+            'throw' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
