@@ -252,6 +252,8 @@ class ProductSeeder extends Seeder
             'pumps-and-valves' => 'pumps-valves.jpg',
             'strawberries' => 'strawberries.jpg',
             'basketry' => 'basketry.jpg',
+            'bags-and-wallets' => 'bags-wallets.jpg',
+            'labels-and-shrink-sleeves' => 'labels-sleeves.jpg',
         ];
 
         $suppliers = Supplier::all();
