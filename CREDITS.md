@@ -117,3 +117,9 @@ Each file below was opened and checked against the listing it is attached to.
 | safety-boots.jpg | [https://commons.wikimedia.org/wiki/File%3AS3_safety_footwear.jpg](https://commons.wikimedia.org/wiki/File%3AS3_safety_footwear.jpg) | Francis Flinch | CC BY 3.0 |
 | REMOVED shoe-uppers-leather.jpg | [https://commons.wikimedia.org/wiki/File%3AThorogood_804-4200_safety_work_boots_cut_in_half.jpg](https://commons.wikimedia.org/wiki/File%3AThorogood_804-4200_safety_work_boots_cut_in_half.jpg) | Best For My Feet | CC BY 3.0 |
 | hdpe-pellets.jpg | [https://commons.wikimedia.org/wiki/File%3AUncolored_plastic_granules.jpg](https://commons.wikimedia.org/wiki/File%3AUncolored_plastic_granules.jpg) | Rohini | CC BY-SA 3.0 |
+
+## Per-listing sourcing pass, batch 4 (December 2026)
+
+| File | Source | Author | Licence |
+| --- | --- | --- | --- |
+| glazed-wall-tile-white.jpg | [https://commons.wikimedia.org/wiki/File%3ACeramic_wall_tile.jpg](https://commons.wikimedia.org/wiki/File%3ACeramic_wall_tile.jpg) | Epolk | CC BY-SA 4.0 |

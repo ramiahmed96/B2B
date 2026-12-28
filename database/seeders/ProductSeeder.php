@@ -273,6 +273,7 @@ class ProductSeeder extends Seeder
             'crimson-seedless-grapes' => 'grapes-red.jpg',
             'fig-jam-private-label' => 'fig-jam-jars.jpg',
             'mango-puree-aseptic' => 'mango-puree.jpg',
+            'glazed-wall-tile-25x40' => 'glazed-wall-tile-white.jpg',
             'giza-86-combed-cotton-yarn-ne-30' => 'cotton-yarn-cones.jpg',
             'twill-bottom-weight-240-gsm' => 'cotton-twill-blue.jpg',
             'poplin-shirting-120-gsm' => 'cotton-weave-macro.jpg',
