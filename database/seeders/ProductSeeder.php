@@ -279,7 +279,8 @@ class ProductSeeder extends Seeder
                         'unit' => $unit,
                         'status' => 'published',
                         'is_featured' => $position === 0,
-                        'image_path' => $photos[$categorySlug] ?? null,
+                        'image_path' => isset($photos[$categorySlug]) && is_file(public_path('media/products/'.$photos[$categorySlug]))
+                            ? $photos[$categorySlug] : null,
                         'lead_time_days' => 7 + (($index * 3) % 5) * 7,
                     ],
                 );
