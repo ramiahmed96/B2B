@@ -29,7 +29,7 @@
             </div>
             <div style="position:relative; z-index:2;">
                 <a class="brand" href="{{ route('home') }}" style="color:#fff; margin-bottom: var(--space-6);">
-                    <span class="brand__mark" aria-hidden="true">B2B</span>
+                    <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
                     <span>{{ config('b2b.brand.name') }}</span>
                 </a>
                 <h2>{{ __('ui.auth.aside_title') }}</h2>
@@ -45,7 +45,7 @@
         <div class="auth__main">
             <div class="auth__card">
                 <a class="brand" href="{{ route('home') }}" style="margin-bottom: var(--space-6);">
-                    <span class="brand__mark" aria-hidden="true">B2B</span>
+                    <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
                     <span>{{ config('b2b.brand.name') }}</span>
                 </a>
 

@@ -13,9 +13,14 @@ return [
         'ar' => ['label' => 'Arabic', 'native' => 'العربية', 'dir' => 'rtl'],
     ],
 
+    /*
+    | The whole brand lives here. Renaming the marketplace means editing the name
+    | and the mark below (or APP_NAME / B2B_BRAND_MARK in .env) and nothing else.
+    */
     'brand' => [
         'name' => env('APP_NAME', 'B2B Marketplace'),
-        'tagline' => 'Import and export, source to shipment.',
+        'mark' => env('B2B_BRAND_MARK', 'B2B'),
+        'tagline_key' => 'ui.brand.tagline',
     ],
 
     'pagination' => [

@@ -11,7 +11,7 @@
     <div class="shell">
         <aside class="shell__sidebar" id="admin-sidebar">
             <div class="shell__brand">
-                <span class="brand__mark" aria-hidden="true">B2B</span>
+                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
                 <div>
                     <strong>{{ __('ui.admin.control_room') }}</strong>
                     <span>{{ config('b2b.brand.name') }}</span>

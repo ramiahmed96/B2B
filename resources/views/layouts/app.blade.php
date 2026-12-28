@@ -12,7 +12,7 @@
     <header class="topbar">
         <div class="container topbar__inner">
             <a class="brand" href="{{ route('home') }}">
-                <span class="brand__mark" aria-hidden="true">B2B</span>
+                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
                 <span>{{ config('b2b.brand.name') }}</span>
             </a>
             <nav class="nav" aria-label="{{ __('ui.nav.categories') }}">
@@ -80,7 +80,7 @@
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <div class="cluster" style="gap: var(--space-3);">
-                <span class="brand__mark" aria-hidden="true">B2B</span>
+                <span class="brand__mark" aria-hidden="true">{{ config('b2b.brand.mark') }}</span>
                 <div>
                     <strong style="color:#fff; display:block; font-size:0.95rem;">{{ config('b2b.brand.name') }}</strong>
                     <span class="text-sm">{{ __('ui.brand.tagline') }}</span>
