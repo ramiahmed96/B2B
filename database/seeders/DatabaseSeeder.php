@@ -19,5 +19,10 @@ class DatabaseSeeder extends Seeder
             ProductDestinationSeeder::class,
             ArabicContentSeeder::class,
         ]);
+
+        // Demo traffic for the analytics screen. Skipped in tests so suites stay fast.
+        if (! app()->environment('testing')) {
+            $this->call(DemoTrafficSeeder::class);
+        }
     }
 }

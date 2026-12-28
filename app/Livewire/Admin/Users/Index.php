@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin\Users;
 
+use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -39,6 +40,9 @@ class Index extends Component
         }
 
         $user->syncRoles([$role]);
+
+        ActivityLog::record('user.role', $user->name.' set to '.$role.'.', $user, ['role' => $role]);
+
         $this->dispatch('notify', message: $user->name.' is now a '.$role.'.');
     }
 

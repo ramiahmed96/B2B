@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin\Countries;
 
+use App\Models\ActivityLog;
 use App\Models\Country;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -39,6 +40,13 @@ class Index extends Component
         }
 
         $country->update(['is_active' => ! $country->is_active]);
+
+        ActivityLog::record(
+            'country.updated',
+            $country->name.' '.($country->is_active ? 'opened on' : 'closed to').' the marketplace.',
+            $country,
+            ['is_active' => $country->is_active],
+        );
     }
 
     public function toggleFlag(int $id, string $flag): void
@@ -51,6 +59,19 @@ class Index extends Component
 
         $country = Country::findOrFail($id);
         $country->update([$flag => ! $country->{$flag}]);
+
+        $labels = [
+            'allows_registration' => 'registration',
+            'allows_buying' => 'buying',
+            'allows_selling' => 'selling',
+        ];
+
+        ActivityLog::record(
+            'country.updated',
+            $country->name.' '.$labels[$flag].' '.($country->{$flag} ? 'allowed' : 'withdrawn').'.',
+            $country,
+            [$flag => $country->{$flag}],
+        );
     }
 
     public function makeDefault(int $id): void
@@ -61,6 +82,8 @@ class Index extends Component
 
         Country::query()->where('is_default', true)->update(['is_default' => false]);
         $country->update(['is_default' => true, 'is_active' => true]);
+
+        ActivityLog::record('country.default', $country->name.' is now the default trading country.', $country);
 
         session()->put('country_code', $country->code);
         $this->dispatch('notify', message: $country->name.' is now the default trading country.');

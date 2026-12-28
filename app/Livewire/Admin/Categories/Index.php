@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin\Categories;
 
+use App\Models\ActivityLog;
 use App\Models\Category;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -77,7 +78,9 @@ class Index extends Component
             $slug = $base.'-'.$suffix++;
         }
 
-        Category::updateOrCreate(
+        $wasNew = $this->editingId === null;
+
+        $category = Category::updateOrCreate(
             ['id' => $this->editingId],
             [
                 'name' => $data['name'],
@@ -90,6 +93,13 @@ class Index extends Component
             ],
         );
 
+        ActivityLog::record(
+            $wasNew ? 'category.created' : 'category.updated',
+            ($wasNew ? 'Trade line "' : 'Trade line "').$category->name.'" '.($wasNew ? 'added to the catalogue.' : 'updated.'),
+            $category,
+            ['parent_id' => $category->parent_id, 'is_active' => (bool) $category->is_active],
+        );
+
         $this->showForm = false;
         $this->resetForm();
         $this->dispatch('notify', message: 'Category saved.');
@@ -100,6 +110,12 @@ class Index extends Component
         $this->authorize('manage', Category::class);
         $category = Category::findOrFail($id);
         $category->update(['is_active' => ! $category->is_active]);
+
+        ActivityLog::record(
+            'category.updated',
+            'Trade line "'.$category->name.'" '.($category->is_active ? 'switched on' : 'switched off').'.',
+            $category,
+        );
     }
 
     public function delete(int $id): void
@@ -113,6 +129,8 @@ class Index extends Component
 
             return;
         }
+
+        ActivityLog::record('category.deleted', 'Trade line "'.$category->name.'" removed.', $category);
 
         $category->delete();
         $this->dispatch('notify', message: 'Category removed.');

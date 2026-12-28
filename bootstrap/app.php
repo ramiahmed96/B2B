@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureCapability;
 use App\Http\Middleware\SetCurrentCountry;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\TrackVisits;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             SetLocale::class,
             SetCurrentCountry::class,
+            TrackVisits::class,
         ]);
 
         $middleware->alias([

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Admin\Currencies;
 
+use App\Models\ActivityLog;
 use App\Models\Currency;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Layout;
@@ -42,6 +43,13 @@ class Index extends Component
             'symbol' => $this->symbols[$id],
         ]);
 
+        ActivityLog::record(
+            'currency.updated',
+            $currency->code.' rate set to '.$currency->fresh()->rate.' per '.Currency::base().'.',
+            $currency,
+            ['rate' => (string) $currency->fresh()->rate, 'symbol' => $currency->symbol],
+        );
+
         session()->flash('status', $currency->code.' updated.');
     }
 
@@ -56,6 +64,12 @@ class Index extends Component
         }
 
         $currency->update(['is_enabled' => ! $currency->is_enabled]);
+
+        ActivityLog::record(
+            'currency.toggled',
+            $currency->code.' switched '.($currency->is_enabled ? 'on' : 'off').' for the storefront.',
+            $currency,
+        );
     }
 
     public function render(): View
