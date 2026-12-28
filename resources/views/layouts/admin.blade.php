@@ -26,6 +26,9 @@
                 <a href="{{ route('admin.countries') }}" class="{{ request()->routeIs('admin.countries') ? 'is-current' : '' }}">
                     <x-icon name="globe" :size="17" /> {{ __('ui.admin.countries') }}
                 </a>
+                <a href="{{ route('admin.currencies') }}" class="{{ request()->routeIs('admin.currencies') ? 'is-current' : '' }}">
+                    <x-icon name="layers" :size="17" /> {{ __('ui.currency.admin') }}
+                </a>
                 <a href="{{ route('admin.categories') }}" class="{{ request()->routeIs('admin.categories') ? 'is-current' : '' }}">
                     <x-icon name="layers" :size="17" /> {{ __('ui.admin.categories') }}
                 </a>
@@ -61,6 +64,7 @@
                     <span class="eyebrow">{{ __('ui.admin.control_room') }}</span>
                     <h1>{{ $title ?? match (request()->route()?->getName()) {
                         'admin.countries' => __('ui.admin.countries'),
+                        'admin.currencies' => __('ui.currency.admin'),
                         'admin.categories' => __('ui.admin.categories'),
                         'admin.users' => __('ui.admin.users'),
                         default => __('ui.admin.dashboard'),

@@ -31,11 +31,14 @@
                         <option value="">{{ __('ui.hero.all_categories') }}</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->displayName() }}</option>
+                            @foreach ($category->children as $child)
+                                <option value="{{ $child->slug }}" @selected($filters['category'] === $child->slug)>&nbsp;&nbsp;{{ $child->displayName() }}</option>
+                            @endforeach
                         @endforeach
                     </select>
                 </label>
                 <label class="field">
-                    <span class="label">{{ __('ui.listing.country') }}</span>
+                    <span class="label">{{ __('ui.listing.supplier_country') }}</span>
                     <select class="select" name="country">
                         <option value="">{{ __('ui.hero.all_countries') }}</option>
                         @foreach ($countries as $country)

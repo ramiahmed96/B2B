@@ -26,6 +26,11 @@ return [
         'tagline_key' => 'ui.brand.tagline',
     ],
 
+    'currency' => [
+        // Prices are stored in this currency; everything else is a display rate.
+        'base' => env('B2B_BASE_CURRENCY', 'USD'),
+    ],
+
     'pagination' => [
         'admin' => 15,
         'public' => 24,

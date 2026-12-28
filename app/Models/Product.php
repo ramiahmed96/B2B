@@ -87,21 +87,13 @@ class Product extends Model
 
     public function priceLabel(): string
     {
-        $symbol = match ($this->currency) {
-            'EGP' => 'EGP ',
-            'EUR' => '€',
-            default => 'US$ ',
-        };
-
-        $min = rtrim(rtrim(number_format((float) $this->price_min, 2, '.', ','), '0'), '.');
+        $min = \App\Support\Money::format((float) $this->price_min);
 
         if ($this->price_max === null) {
-            return $symbol.$min.' / '.$this->unit;
+            return $min.' / '.$this->unit;
         }
 
-        $max = rtrim(rtrim(number_format((float) $this->price_max, 2, '.', ','), '0'), '.');
-
-        return $symbol.$min.' – '.$max.' / '.$this->unit;
+        return $min.' – '.\App\Support\Money::format((float) $this->price_max).' / '.$this->unit;
     }
 
     /**

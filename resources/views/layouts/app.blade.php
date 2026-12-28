@@ -41,6 +41,16 @@
                     </div>
                 </details>
                 <a href="{{ route('home') }}#how-it-works">{{ __('ui.nav.how') }}</a>
+                <form class="country-switch" method="POST" action="{{ route('currency.select') }}">
+                    @csrf
+                    <label class="sr-only" for="display-currency">{{ __('ui.currency.label') }}</label>
+                    <select id="display-currency" name="code" class="select" onchange="this.form.submit()"
+                            title="{{ __('ui.currency.label') }}">
+                        @foreach (($navCurrencies ?? collect()) as $currency)
+                            <option value="{{ $currency->code }}" @selected(\App\Support\Money::code() === $currency->code)>{{ $currency->code }}</option>
+                        @endforeach
+                    </select>
+                </form>
                 <form class="country-switch" method="POST" action="{{ route('country.select') }}">
                     @csrf
                     <label class="sr-only" for="trading-country">{{ __('ui.account.country') }}</label>

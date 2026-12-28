@@ -9,6 +9,11 @@ return [
         'quote_note' => 'The quote flow lands in a later phase; the request is honest about it.',
         'lead' => ':days days', 'ships_here' => 'Ships to you', 'lead_time' => 'Lead time', 'back' => 'All listings',
     ],
+    'currency' => [
+        'label' => 'Currency', 'unavailable' => 'That currency is not available right now.',
+        'switched' => 'Prices now shown in :currency.', 'admin' => 'Currencies', 'rate' => 'Rate against USD',
+        'symbol' => 'Symbol', 'enabled' => 'Enabled', 'base' => 'Base currency', 'admin_sub' => 'Which currencies are offered, their symbol and their rate against the base currency. Changing a rate re-prices the whole site.', 'save' => 'Save rate',
+    ],
     'brand' => ['tagline' => 'Import and export, source to shipment.'],
     'nav' => [
         'categories' => 'Categories', 'how' => 'How it works', 'signin' => 'Sign in',
@@ -74,7 +79,7 @@ return [
         'eyebrow' => 'Listings', 'all' => 'All products', 'count' => ':count listings',
         'sub' => 'Browse every published listing across the trade lines, newest and featured first.',
         'search' => 'Search', 'search_placeholder' => 'Product or supplier',
-        'category' => 'Category', 'country' => 'Country', 'apply' => 'Apply', 'reset' => 'Reset',
+        'category' => 'Category', 'supplier_country' => 'Supplier country', 'country' => 'Country', 'apply' => 'Apply', 'reset' => 'Reset',
         'empty_title' => 'No listings match those filters',
         'empty_body' => 'Try a broader category, a different market, or clear the search term.',
         'clear' => 'Clear filters', 'back' => 'Back to :category',

@@ -28,6 +28,7 @@ Route::get('/rfq/{product}', fn (\App\Models\Product $product) => view('public.r
     ->name('rfq.create');
 Route::post('/country/{code}', [CountryController::class, 'switch'])->name('country.switch');
 Route::post('/country', [CountryController::class, 'select'])->name('country.select');
+Route::post('/currency', [\App\Http\Controllers\CurrencyController::class, 'select'])->name('currency.select');
 Route::post('/locale/{locale}', [\App\Http\Controllers\LocaleController::class, 'switch'])->name('locale.switch');
 
 /*
@@ -79,6 +80,9 @@ Route::middleware(['auth', 'verified', 'role:super-admin|admin|moderator'])
         Route::get('/countries', AdminCountries::class)
             ->middleware('role:super-admin|admin')
             ->name('countries');
+        Route::get('/currencies', \App\Livewire\Admin\Currencies\Index::class)
+            ->middleware('role:super-admin|admin')
+            ->name('currencies');
         Route::get('/categories', AdminCategories::class)
             ->middleware('permission:categories.manage')
             ->name('categories');
