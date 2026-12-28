@@ -14,6 +14,7 @@ class Product extends Model
     protected $fillable = [
         'name', 'slug', 'category_id', 'supplier_id', 'description',
         'price_min', 'price_max', 'currency', 'moq', 'unit', 'status', 'is_featured',
+        'image_path', 'lead_time_days',
     ];
 
     protected function casts(): array
@@ -62,6 +63,28 @@ class Product extends Model
         $max = rtrim(rtrim(number_format((float) $this->price_max, 2, '.', ','), '0'), '.');
 
         return $symbol.$min.' – '.$max.' / '.$this->unit;
+    }
+
+    /**
+     * Photograph when one is licensed for this trade line, authored SVG tile otherwise.
+     */
+    public function imageUrl(): string
+    {
+        if ($this->image_path !== null && is_file(public_path('media/products/'.$this->image_path))) {
+            return asset('media/products/'.$this->image_path);
+        }
+
+        return route('product.image', $this);
+    }
+
+    public function hasPhoto(): bool
+    {
+        return $this->image_path !== null && is_file(public_path('media/products/'.$this->image_path));
+    }
+
+    public function leadTimeLabel(): ?string
+    {
+        return $this->lead_time_days === null ? null : 'Lead time '.$this->lead_time_days.' days';
     }
 
     public function moqLabel(): string

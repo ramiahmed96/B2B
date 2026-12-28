@@ -31,6 +31,7 @@ class HomeController extends Controller
                 ->limit(6)
                 ->get(),
             'supplierCount' => Supplier::query()->count(),
+            'verifiedSupplierCount' => Supplier::query()->verified()->count(),
         ]);
     }
 }

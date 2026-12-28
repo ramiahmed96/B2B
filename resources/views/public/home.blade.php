@@ -86,6 +86,15 @@
     </div>
 </nav>
 
+<div class="trustbar">
+    <div class="container trustbar__inner">
+        <div class="trustbar__item"><x-icon name="shield" :size="16" /> <strong>{{ $verifiedSupplierCount }}</strong> verified suppliers</div>
+        <div class="trustbar__item"><x-icon name="globe" :size="16" /> <strong>{{ $countryCount }}</strong> markets open</div>
+        <div class="trustbar__item"><x-icon name="box" :size="16" /> <strong>{{ number_format($productCount) }}</strong> live listings</div>
+        <div class="trustbar__item"><x-icon name="file" :size="16" /> Every listing states price range, MOQ and lead time</div>
+    </div>
+</div>
+
 <section class="section" id="listings">
     <div class="container">
         <div class="section-head">

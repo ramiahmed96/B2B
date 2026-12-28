@@ -16,7 +16,30 @@
                 <span>{{ config('b2b.brand.name') }}</span>
             </a>
             <nav class="nav" aria-label="Main">
-                <a href="{{ route('home') }}#categories">Categories</a>
+                <details class="megamenu">
+                    <summary class="megamenu__toggle">Categories <x-icon name="menu" :size="14" /></summary>
+                    <div class="megamenu__panel">
+                        <div class="megamenu__grid">
+                            @foreach (($navCategories ?? collect()) as $navCategory)
+                                <div class="megamenu__col">
+                                    <a class="megamenu__root" href="{{ route('products.index', ['category' => $navCategory->slug]) }}">
+                                        <x-icon :name="$navCategory->iconName()" :size="15" /> {{ $navCategory->name }}
+                                    </a>
+                                    @if ($navCategory->children->isNotEmpty())
+                                        <ul>
+                                            @foreach ($navCategory->children as $child)
+                                                <li><a href="{{ route('products.index', ['category' => $child->slug]) }}">{{ $child->name }}</a></li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                        <div class="megamenu__foot">
+                            <a href="{{ route('products.index') }}">All listings <x-icon name="arrow" :size="14" /></a>
+                        </div>
+                    </div>
+                </details>
                 <a href="{{ route('home') }}#how-it-works">How it works</a>
                 @auth
                     @if (auth()->user()->isStaff())

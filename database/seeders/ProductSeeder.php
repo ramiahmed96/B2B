@@ -217,6 +217,36 @@ class ProductSeeder extends Seeder
             ],
         ];
 
+        // Licensed photographs from Wikimedia Commons (see CREDITS.md). Trade lines
+        // without a suitable photo keep the generated SVG tile.
+        $photos = [
+            'citrus' => 'citrus-oranges.jpg',
+            'dates' => 'dates.jpg',
+            'grapes' => 'grapes.jpg',
+            'juices-and-concentrates' => 'juice.jpg',
+            'onions-and-garlic' => 'onions.jpg',
+            'potatoes' => 'potatoes.jpg',
+            'olive-oil' => 'olive-oil.jpg',
+            'cotton-yarn' => 'cotton-yarn.jpg',
+            'woven-fabrics' => 'woven-fabric.jpg',
+            'home-textiles' => 'woven-fabric.jpg',
+            'towels-and-bedding' => 'towels.jpg',
+            'marble-and-granite' => 'marble.jpg',
+            'ceramics-and-tiles' => 'ceramic-tiles.jpg',
+            'cement-and-clinker' => 'cement.jpg',
+            'insulation' => 'insulation.jpg',
+            'fertilisers' => 'fertilisers.jpg',
+            'industrial-salts' => 'salt.jpg',
+            'paints-and-coatings' => 'paint.jpg',
+            'detergents' => 'detergent.jpg',
+            'glassware' => 'glassware.jpg',
+            'finished-leather' => 'leather.jpg',
+            'footwear' => 'shoes.jpg',
+            'corrugated-cartons' => 'cartons.jpg',
+            'caps-and-closures' => 'caps.jpg',
+            'essential-oils' => 'essential-oil.jpg',
+        ];
+
         $suppliers = Supplier::all();
         $verified = $suppliers->where('is_verified', true)->values();
         $all = $suppliers->values();
@@ -249,6 +279,8 @@ class ProductSeeder extends Seeder
                         'unit' => $unit,
                         'status' => 'published',
                         'is_featured' => $position === 0,
+                        'image_path' => $photos[$categorySlug] ?? null,
+                        'lead_time_days' => 7 + (($index * 3) % 5) * 7,
                     ],
                 );
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Category;
 use App\Models\Country;
 use Closure;
 use Illuminate\Http\Request;
@@ -28,6 +29,7 @@ class SetCurrentCountry
         }
 
         View::share('currentCountry', $country);
+        View::share('navCategories', Category::tree());
         View::share('activeCountries', Country::query()->active()->ordered()->get());
 
         return $next($request);

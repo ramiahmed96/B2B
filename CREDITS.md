@@ -1,0 +1,49 @@
+# Image credits
+
+Catalogue photography in `public/media/products` comes from Wikimedia Commons. Each file is
+listed with its Commons page, author and licence. Files were cropped to 800x600 and
+re-compressed for the web; no other edits were made.
+
+| File | Source (Commons) | Author | Licence |
+| --- | --- | --- | --- |
+| `caps.jpg` | [Collecting plastic bottle caps for a charity.jpg](https://commons.wikimedia.org/wiki/File%3ACollecting_plastic_bottle_caps_for_a_charity.jpg) | Syced | CC0 |
+| `cartons.jpg` | [Skateboarder jumping over a cardboard box at Skatepark des Ursulines in Brussels, Belgium (DSCF4497-cropped).jpg](https://commons.wikimedia.org/wiki/File%3ASkateboarder_jumping_over_a_cardboard_box_at_Skatepark_des_Ursulines_in_Brussels%2C_Belgium_%28DSCF4497-cropped%29.jpg) | Trougnouf | CC BY 4.0 |
+| `cement.jpg` | [Cement bags in Douma.jpg](https://commons.wikimedia.org/wiki/File%3ACement_bags_in_Douma.jpg) | Alex.Simon89 | CC BY 4.0 |
+| `ceramic-tiles.jpg` | [Orange terracotta ceramic scuffed tile pattern floor texture.jpg](https://commons.wikimedia.org/wiki/File%3AOrange_terracotta_ceramic_scuffed_tile_pattern_floor_texture.jpg) | Sisters.seamless | CC0 |
+| `citrus-oranges.jpg` | [Oranges - whole-halved-segment.jpg](https://commons.wikimedia.org/wiki/File%3AOranges_-_whole-halved-segment.jpg) | Ivar Leidus | CC BY-SA 4.0 |
+| `dates.jpg` | [Palm Magehul.jpg](https://commons.wikimedia.org/wiki/File%3APalm_Magehul.jpg) | ד"ר יעל ויילר ישראל ,יעל י | CC BY-SA 3.0 |
+| `detergent.jpg` | [Instructions and information on a laundry detergent bottle by P&G Japan.jpg](https://commons.wikimedia.org/wiki/File%3AInstructions_and_information_on_a_laundry_detergent_bottle_by_P%26G_Japan.jpg) | Dquai | CC BY-SA 4.0 |
+| `essential-oil.jpg` | [Essential oil kit.jpg](https://commons.wikimedia.org/wiki/File%3AEssential_oil_kit.jpg) | Vanilla and lace | CC BY 2.0 |
+| `fertiliser.jpg` | [DAP (Diammonium Phosphate) Granules (3).jpg](https://commons.wikimedia.org/wiki/File%3ADAP_%28Diammonium_Phosphate%29_Granules_%283%29.jpg) | Suyash Dwivedi | CC BY-SA 4.0 |
+| `glassware.jpg` | [02021 0812 Glassware set, Poland.jpg](https://commons.wikimedia.org/wiki/File%3A02021_0812_Glassware_set%2C_Poland.jpg) | Silar | CC BY-SA 4.0 |
+| `insulation.jpg` | [06 Thermal insulation retrofit works on a department store building with mineral wool and Aluthermo aluminium composite mat.jpg](https://commons.wikimedia.org/wiki/File%3A06_Thermal_insulation_retrofit_works_on_a_department_store_building_with_mineral_wool_and_Aluthermo_aluminium_composite_mat.jpg) | Marek Ślusarczyk (Tupungato) Photo portfolio | CC BY 3.0 |
+| `juice.jpg` | [Orange juice 1 edit1.jpg](https://commons.wikimedia.org/wiki/File%3AOrange_juice_1_edit1.jpg) | Agency of the United States Department of Agriculture
+Edited Version by: Arad | Public domain |
+| `leather.jpg` | [Tanned leather.JPG](https://commons.wikimedia.org/wiki/File%3ATanned_leather.JPG) | Donar Reiskoffer | CC BY 3.0 |
+| `olive-oil.jpg` | [Olive oil bottle Bertolli Riserva Premium.jpg](https://commons.wikimedia.org/wiki/File%3AOlive_oil_bottle_Bertolli_Riserva_Premium.jpg) | Badagnani (talk) | CC BY 3.0 |
+| `onions.jpg` | [Red Onion on White.JPG](https://commons.wikimedia.org/wiki/File%3ARed_Onion_on_White.JPG) | Colin | CC BY-SA 3.0 |
+| `paint.jpg` | [Peeling wall paint, Manuel da Maia Avenue, Lisbon, Portugal julesvernex2.jpg](https://commons.wikimedia.org/wiki/File%3APeeling_wall_paint%2C_Manuel_da_Maia_Avenue%2C_Lisbon%2C_Portugal_julesvernex2.jpg) | Jules Verne Times Two | CC BY-SA 4.0 |
+| `potatoes.jpg` | [Potato flowers 2016 G1.jpg](https://commons.wikimedia.org/wiki/File%3APotato_flowers_2016_G1.jpg) | George Chernilevsky | Public domain |
+| `shoes.jpg` | [Red leather oxford shoes by Eugene Pik (2021) 03.jpg](https://commons.wikimedia.org/wiki/File%3ARed_leather_oxford_shoes_by_Eugene_Pik_%282021%29_03.jpg) | Eugenepik | CC BY-SA 4.0 |
+| `towels.jpg` | [Solaire Resort North towels.jpg](https://commons.wikimedia.org/wiki/File%3ASolaire_Resort_North_towels.jpg) | Unknown | CC BY-SA 4.0 |
+| `woven-fabric.jpg` | [WOVEN STRUCTURES.png](https://commons.wikimedia.org/wiki/File%3AWOVEN_STRUCTURES.png) | Paulo H. T. F. Alves | CC BY-SA 4.0 |
+
+## Fallbacks
+
+Listings whose trade line has no suitable photograph render a generated placeholder tile
+from `/media/product/{id}.svg`: a sand tile with the trade-line monogram and the words
+"photo coming soon". That artwork is authored for this project, not derived from any
+third-party image.
+
+Four downloads were discarded after review because the search matched the wrong subject
+(a building for grapes, a historic print for cotton yarn, an airport interior for marble,
+a river for industrial salt). Those trade lines use the placeholder until better
+photography is chosen by hand.
+
+Licence texts: [CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/),
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+[CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/),
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

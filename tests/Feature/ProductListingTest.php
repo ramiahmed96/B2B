@@ -80,7 +80,7 @@ class ProductListingTest extends TestCase
             ->assertSee('No listings match those filters');
     }
 
-    public function test_product_images_render_as_svg(): void
+    public function test_the_svg_tile_route_still_renders(): void
     {
         $product = Product::query()->published()->firstOrFail();
 
@@ -89,5 +89,43 @@ class ProductListingTest extends TestCase
         $response->assertOk();
         $response->assertHeader('Content-Type', 'image/svg+xml');
         $this->assertStringContainsString('<svg', $response->getContent());
+    }
+
+    public function test_products_with_a_licensed_photo_serve_that_file(): void
+    {
+        $product = Product::query()->published()->whereNotNull('image_path')->firstOrFail();
+
+        $this->assertFileExists(public_path('media/products/'.$product->image_path));
+        $this->assertTrue($product->hasPhoto());
+        $this->assertStringContainsString('media/products/'.$product->image_path, $product->imageUrl());
+    }
+
+    public function test_products_without_a_photo_fall_back_to_the_svg_tile(): void
+    {
+        $product = Product::query()->published()->firstOrFail();
+        $product->update(['image_path' => null]);
+
+        $this->assertFalse($product->fresh()->hasPhoto());
+        $this->assertSame(route('product.image', $product), $product->fresh()->imageUrl());
+    }
+
+    public function test_the_card_renders_a_photo_when_one_exists(): void
+    {
+        $product = Product::query()->published()->whereNotNull('image_path')->firstOrFail();
+
+        $this->get('/products')
+            ->assertOk()
+            ->assertSee('media/products/'.$product->image_path, false)
+            ->assertSee('Request quote');
+    }
+
+    public function test_the_rfq_page_states_that_the_flow_is_not_built_yet(): void
+    {
+        $product = Product::query()->published()->firstOrFail();
+
+        $this->get(route('rfq.create', $product))
+            ->assertOk()
+            ->assertSee('The RFQ flow is not built yet')
+            ->assertSee($product->name);
     }
 }
